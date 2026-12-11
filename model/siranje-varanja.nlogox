@@ -61,6 +61,23 @@ to postavi-nastavnike
   ]
 end
 
+to postavi-studente
+  create-studenti broj-studenti [
+    setxy random-xcor random-ycor
+    set shape "person"
+    set size 1
+    ; [IZVOR] početne vrijednosti iz opisa modela; [PRETP.] ograničavanje na 0..1
+    set sklonost-varanju ogranici random-normal 0.2 0.1
+    set integritet ogranici random-normal 0.5 0.2
+    set znanje 0.1
+    set ocjena 0.1
+    set broj-varanja 0
+    set varao? false
+    set vara-na-roku? false
+    set uhvacen? false
+  ]
+end
+
 ]]></code>
   <widgets>
   </widgets>
