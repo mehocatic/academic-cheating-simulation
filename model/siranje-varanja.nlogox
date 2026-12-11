@@ -231,6 +231,10 @@ to-report grupisanje
 end
 ]]></code>
   <widgets>
+    <view x="400" wrappingAllowedX="false" y="10" frameRate="30.0" minPycor="-16" height="429" showTickCounter="true" patchSize="13.0" fontSize="10" wrappingAllowedY="false" width="429" tickCounterLabel="mjesec" maxPycor="16" updateMode="1" maxPxcor="16" minPxcor="-16"></view>
+    <button x="10" y="10" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="80" display="setup">setup</button>
+    <button x="95" y="10" height="40" disableUntilTicks="true" forever="true" kind="Observer" display="go" width="80">go</button>
+    <button x="180" y="10" height="40" disableUntilTicks="true" forever="false" kind="Observer" display="go (1 mjesec)" width="110">go</button>
   </widgets>
   <info></info>
   <turtleShapes></turtleShapes>
