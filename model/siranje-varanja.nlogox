@@ -247,6 +247,13 @@ end
     <slider x="190" step="0.01" y="175" max="0.5" width="200" display="prirast-znanja" height="50" min="0" direction="Horizontal" default="0.15" variable="prirast-znanja"></slider>
     <slider x="190" step="0.05" y="227" max="1" width="200" display="tezina-ocjene" height="50" min="0" direction="Horizontal" default="0.5" variable="tezina-ocjene"></slider>
     <slider x="190" step="0.01" y="279" max="0.2" width="200" display="nagrada-varanja" height="50" min="0" direction="Horizontal" default="0.05" variable="nagrada-varanja"></slider>
+    <monitor x="400" precision="3" y="450" height="60" fontSize="11" width="103" display="Prosj. sklonost">prosjecna-sklonost</monitor>
+    <monitor x="508" precision="3" y="450" height="60" fontSize="11" width="103" display="Varali na roku">udio-varalica-na-roku</monitor>
+    <monitor x="616" precision="3" y="450" height="60" fontSize="11" width="103" display="Bar jednom varali">udio-bar-jednom</monitor>
+    <monitor x="724" precision="3" y="450" height="60" fontSize="11" width="103" display="Uhvaćeni (udio)">udio-uhvacenih</monitor>
+    <monitor x="400" precision="3" y="515" height="60" fontSize="11" width="103" display="Prosj. jaz">prosjecan-jaz</monitor>
+    <monitor x="508" precision="3" y="515" height="60" fontSize="11" width="103" display="Prosj. znanje">prosjecno-znanje</monitor>
+    <monitor x="616" precision="3" y="515" height="60" fontSize="11" width="103" display="Grupisanje">grupisanje</monitor>
   </widgets>
   <info></info>
   <turtleShapes></turtleShapes>
