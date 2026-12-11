@@ -204,6 +204,19 @@ to-report prosjecna-sklonost
   report mean [sklonost-varanju] of studenti
 end
 
+to-report udio-uhvacenih
+  let v count studenti with [vara-na-roku?]
+  ifelse v = 0 [ report 0 ] [ report count studenti with [uhvacen?] / v ]
+end
+
+to-report prosjecan-jaz
+  report mean [ocjena - znanje] of studenti
+end
+
+to-report prosjecno-znanje
+  report mean [znanje] of studenti
+end
+
 ]]></code>
   <widgets>
   </widgets>
