@@ -173,6 +173,22 @@ to ispitni-rok
   ]
 end
 
+to boje
+  ; zelena = pošten, narandžasta = srednje, crvena = sklon varanju; magenta = uhvaćen na posljednjem roku
+  ask studenti [
+    ifelse uhvacen? [ set color magenta ]
+    [
+      ifelse sklonost-varanju >= 0.3 [ set color red ]
+      [ ifelse sklonost-varanju >= 0.15 [ set color orange ] [ set color green ] ]
+    ]
+  ]
+end
+
+to-report ogranici [x]
+  ; [PRETP.] random-normal i uticaji mogu izaći iz 0..1, pa se vrijednosti ograničavaju
+  report max list 0 (min list 1 x)
+end
+
 ]]></code>
   <widgets>
   </widgets>
