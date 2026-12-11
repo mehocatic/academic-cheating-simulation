@@ -104,6 +104,12 @@ to go
   tick
 end
 
+to kreni
+  ; kretanje je samo vizuelno; mreža prijatelja je fiksna
+  rt random 360
+  if can-move? 0.5 [ fd 0.5 ]
+end
+
 ]]></code>
   <widgets>
   </widgets>
