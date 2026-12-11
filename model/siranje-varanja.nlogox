@@ -110,6 +110,16 @@ to kreni
   if can-move? 0.5 [ fd 0.5 ]
 end
 
+; I1. Student-student. Isti oblik kao "razgovaraj" sa vježbi.
+; sklonost se približava sklonosti jednog slučajnog prijatelja; težina (1 - integritet) * uticaj-vrsnjaka
+to razgovaraj-s-prijateljem
+  let prijatelj one-of prijateljstvo-neighbors
+  if prijatelj != nobody [
+    let razlika ([sklonost-varanju] of prijatelj) - sklonost-varanju
+    set sklonost-varanju ogranici (sklonost-varanju + razlika * (1 - integritet) * uticaj-vrsnjaka)
+  ]
+end
+
 ]]></code>
   <widgets>
   </widgets>
