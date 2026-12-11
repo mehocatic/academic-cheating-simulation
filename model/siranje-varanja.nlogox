@@ -240,6 +240,9 @@ end
     <slider x="10" step="10" y="120" max="200" width="170" display="broj-studenti" height="50" min="20" direction="Horizontal" default="100" variable="broj-studenti"></slider>
     <slider x="10" step="1" y="172" max="6" width="170" display="broj-prijatelja" height="50" min="1" direction="Horizontal" default="3" variable="broj-prijatelja"></slider>
     <slider x="10" step="0.01" y="224" max="1" width="170" display="uticaj-vrsnjaka" height="50" min="0" direction="Horizontal" default="0.1" variable="uticaj-vrsnjaka"></slider>
+    <slider x="10" step="0.05" y="276" max="0.5" width="170" display="strogoca" height="50" min="0.05" direction="Horizontal" default="0.1" variable="strogoca"></slider>
+    <slider x="10" step="0.05" y="328" max="0.5" width="170" display="kazna" height="50" min="0" direction="Horizontal" default="0.2" variable="kazna"></slider>
+    <slider x="10" step="0.1" y="380" max="1" width="170" display="dostupnost-AI" height="50" min="0" direction="Horizontal" default="0" variable="dostupnost-AI"></slider>
   </widgets>
   <info></info>
   <turtleShapes></turtleShapes>
