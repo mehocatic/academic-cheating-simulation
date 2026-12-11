@@ -13,6 +13,21 @@ breed [studenti student]
 breed [nastavnici nastavnik]
 undirected-link-breed [prijateljstva prijateljstvo]
 
+studenti-own [
+  sklonost-varanju   ; 0..1  vjerovatnoća pokušaja varanja (prije uticaja nadzora i AI-ja)
+  integritet         ; 0..1  ne mijenja se tokom simulacije
+  znanje             ; 0..1  stvarno savladano gradivo
+  ocjena             ; 0..1  pomični prosjek rezultata na ispitima
+  broj-varanja       ; 0..8  koliko puta je USPJEŠNO varao (neuhvaćen)
+  varao?             ; [PRETP.] bar jednom pokušao varati (uhvaćen ili ne)
+  vara-na-roku?      ; da li je varao na posljednjem roku
+  uhvacen?           ; da li je uhvaćen na posljednjem roku
+]
+
+nastavnici-own [
+  strogoca-n         ; šansa otkrivanja kod ovog nastavnika
+]
+
 ]]></code>
   <widgets>
   </widgets>
