@@ -78,6 +78,18 @@ to postavi-studente
   ]
 end
 
+; [PRETP.] Mreža: svaki student napravi broj-prijatelja veza s nasumično odabranim
+; studentima iz grupe 2 * broj-prijatelja NAJBLIŽIH (po udaljenosti u setup-u).
+; Prosječan student zato ima oko dvostruko više prijatelja (biraju i drugi).
+to postavi-prijateljstva
+  ask studenti [
+    let blizi min-n-of (2 * broj-prijatelja) other studenti [ distance myself ]
+    ask n-of broj-prijatelja blizi [
+      create-prijateljstvo-with myself [ set color gray set thickness 0.05 ]
+    ]
+  ]
+end
+
 ]]></code>
   <widgets>
   </widgets>
