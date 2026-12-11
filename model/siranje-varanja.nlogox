@@ -90,6 +90,20 @@ to postavi-prijateljstva
   ]
 end
 
+; ---------------------------------------------------------------------
+; GO
+; ---------------------------------------------------------------------
+to go
+  if ticks >= 48 [ stop ]
+  ask studenti [
+    kreni
+    razgovaraj-s-prijateljem          ; I1
+  ]
+  if (ticks + 1) mod 6 = 0 [ ispitni-rok ]   ; I2: rokovi u 6., 12., ... 48. tick-u
+  boje
+  tick
+end
+
 ]]></code>
   <widgets>
   </widgets>
