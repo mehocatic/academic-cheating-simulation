@@ -283,7 +283,34 @@ end
       </pen>
     </plot>
   </widgets>
-  <info></info>
+  <info>## ŠTA JE MODEL?
+
+Agentni model širenja varanja među studentima jedne generacije kroz četiri godine studija (Modeliranje i simulacije, FIT UNMO 2026/27; tim: Meho Ćatić, Aiša Redžić). Istraživačko pitanje: šta više usporava širenje varanja kroz mrežu prijatelja, strožiji nadzor ili strožija kazna? Dodatno: djeluje li kazna jače kad je vidi cijela generacija i poništava li AI efekat strožijeg nadzora?
+
+## KAKO RADI
+
+1 tick = 1 mjesec, ispitni rok svakih 6 tickova, simulacija stane nakon 48 tickova (8 rokova).
+
+- Studenti (pokretni) imaju sklonost-varanju, integritet, znanje, ocjena, broj-varanja, varao?, uhvacen?.
+- Nastavnici (4, nepokretni, žute kuće) imaju strogoću = šansu otkrivanja varanja.
+- Prijateljstva (sive linije) povezuju studente.
+- I1 (svaki tick): sklonost studenta se približava sklonosti jednog slučajnog prijatelja, težina (1 - integritet) * uticaj-vrsnjaka.
+- I2 (ispitni rok): student kod slučajnog nastavnika odlučuje da li vara. Tri ishoda: ne vara (znanje i ocjena rastu), vara neuhvaćen (ocjena raste, znanje jedva, sklonost malo raste), vara uhvaćen (pada ispit, sklonost mu pada za kaznu, prijateljima za pola kazne; uz javnu kaznu svima malo).
+
+Boje: zelena = pošten (sklonost &lt; 0,15), narandžasta (0,15 do 0,3), crvena = sklon varanju (&gt;= 0,3), magenta = uhvaćen na posljednjem roku.
+
+## KAKO KORISTITI
+
+setup, pa go (staje nakon 48 mjeseci) ili go (1 mjesec). Scenariji S1 do S5 su u BehaviorSpace-u (Tools &gt; BehaviorSpace, eksperiment "scenariji-S1-S5", 10 ponavljanja). Za ponovljiv pojedinačni run uključiti fiksno-sjeme?; za BehaviorSpace ga ostaviti isključenog.
+
+## PRETPOSTAVKE
+
+U kodu su označene sa [PRETP.]: formule šanse pokušaja i otkrivanja, ograničavanje vrijednosti na 0..1, način pravljenja mreže, definicija varao?, i tri klizača prirast-znanja, tezina-ocjene i nagrada-varanja. Za njih nema izvora; podešavaju se kalibracijom (cilj: 70 do 80% studenata bar jednom vara).
+
+## IZVORI (iz opisa modela tima)
+
+McCabe i Treviño (1993); Carrell i sar. (2008); Ljevak i sar. (2021); Tittle i Rowe (1973); Kiralj (2022); Science (2026). Tačne reference treba provjeriti i dopuniti prije predaje.
+</info>
   <turtleShapes></turtleShapes>
   <linkShapes></linkShapes>
 </model>
