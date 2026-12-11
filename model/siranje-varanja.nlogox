@@ -120,6 +120,59 @@ to razgovaraj-s-prijateljem
   ]
 end
 
+; I2. Nastavnik-student (ispitni rok)
+to ispitni-rok
+  ask studenti [ set uhvacen? false set vara-na-roku? false ]
+
+  ask studenti [
+    let n one-of nastavnici                 ; [IZVOR] svaki rok student polaže kod jednog slučajnog nastavnika
+    let s-n [strogoca-n] of n
+
+    ; [PRETP.] šansa pokušaja: raste sa sklonošću i AI-jem (do 3,7 puta, [IZVOR] Science 2026),
+    ; a pada sa strogoćom nastavnika
+    let p-pokusaja min list 1 (sklonost-varanju * (1 + 2.7 * dostupnost-AI) * (1 - s-n))
+
+    ifelse random-float 1 < p-pokusaja [
+      set vara-na-roku? true
+      set varao? true
+      ; [PRETP.] šansa otkrivanja = strogoća nastavnika, a AI je smanjuje do pola
+      let p-otkrivanja s-n * (1 - 0.5 * dostupnost-AI)
+      ifelse random-float 1 < p-otkrivanja [
+        ; --- vara, UHVAĆEN: pada ispit (rezultat 0)
+        set uhvacen? true
+        set ocjena ocjena + tezina-ocjene * (0 - ocjena)
+      ] [
+        ; --- vara, NIJE uhvaćen: ocjena raste, znanje skoro ne, sklonost malo raste
+        set broj-varanja broj-varanja + 1
+        set znanje znanje + prirast-znanja * 0.2 * (1 - znanje)             ; [PRETP.] 20% običnog prirasta
+        let rezultat znanje + 0.7 * (1 - znanje)                            ; [PRETP.] varanje podiže rezultat
+        set ocjena ocjena + tezina-ocjene * (rezultat - ocjena)
+        set sklonost-varanju ogranici (sklonost-varanju + nagrada-varanja * (1 - integritet))
+      ]
+    ] [
+      ; --- ne vara: znanje i ocjena rastu
+      set znanje znanje + prirast-znanja * (1 - znanje)                     ; [PRETP.]
+      set ocjena ocjena + tezina-ocjene * (znanje - ocjena)                 ; [PRETP.] pomični prosjek
+    ]
+  ]
+
+  ; posljedice kazne (nakon što svi polažu)
+  ask studenti with [uhvacen?] [
+    ; [IZVOR] sklonost uhvaćenog pada za kaznu; [PRETP.] množi se sa (1 - integritet)
+    set sklonost-varanju ogranici (sklonost-varanju - kazna * (1 - integritet))
+    ; [IZVOR] prijateljima pada polovina kazne
+    ask prijateljstvo-neighbors [
+      set sklonost-varanju ogranici (sklonost-varanju - 0.5 * kazna * (1 - integritet))
+    ]
+    ; [PRETP.] javna kazna: ostali osjete 10% kazne (opis kaže samo "malo")
+    if javna-kazna? [
+      ask other studenti [
+        set sklonost-varanju ogranici (sklonost-varanju - 0.1 * kazna * (1 - integritet))
+      ]
+    ]
+  ]
+end
+
 ]]></code>
   <widgets>
   </widgets>
