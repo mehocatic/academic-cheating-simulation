@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="bs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Širenje varanja na fakultetu – simulacija</title>
+<style>
+body{font-family:system-ui,Segoe UI,sans-serif;margin:0;background:#f4f5f7;color:#222}
+header{background:#1f3a5f;color:#fff;padding:14px 22px}header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:13px;opacity:.85}
+main{display:flex;flex-wrap:wrap;gap:16px;padding:16px;max-width:1250px;margin:auto}
+.card{background:#fff;border-radius:8px;box-shadow:0 1px 3px #0003;padding:12px}
+#ctl{width:290px}#ctl label{display:block;font-size:13px;margin-top:8px}#ctl input[type=range]{width:100%}
+button{padding:7px 14px;margin:4px 4px 0 0;border:0;border-radius:5px;background:#1f3a5f;color:#fff;cursor:pointer}button.s{background:#6b7a90}
+.mon{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.mon div{background:#eef1f5;border-radius:5px;padding:5px;font-size:11px;text-align:center}.mon b{display:block;font-size:16px}
+.sec{max-width:1220px;margin:0 auto 20px;padding:0 16px;font-size:14px;line-height:1.5}.sec h2{font-size:17px}
+.note{background:#fff7e0;border-left:4px solid #e0a800;padding:8px 12px;border-radius:4px}
+.pretp{color:#a05a00}iframe{width:100%;height:520px;border:1px solid #ccc;border-radius:6px;background:#fff}
+</style></head><body>
+<header><h1>Širenje varanja na fakultetu: agentni model</h1><p>Modeliranje i simulacije · FIT UNMO 2026/27 · Meho Ćatić, Aiša Redžić · 1 tick = 1 mjesec, 48 tickova, ispitni rok svakih 6</p></header>
+<div class="sec"><div class="note"><b>Napomena:</b> ova stranica sadrži JavaScript prikaz istih pravila kao NetLogo model (<code>siranje-varanja.nlogox</code>) da bi radila odmah u pregledniku. Referentni model je NetLogo fajl; ispod je i NetLogo Web. Pravila označena kao <span class="pretp">pretpostavka</span> nemaju izvor i tim ih treba potvrditi.</div></div>
+<main>
+<div class="card" id="ctl">
+<button onclick="setup()">setup</button><button id="bgo" onclick="toggle()">go</button><button class="s" onclick="step()">go (1 mjesec)</button>
+<div id="sl"></div>
+<label><input type="checkbox" id="javna"> javna-kazna?</label>
+<label><input type="checkbox" id="fiks"> fiksno-sjeme? (146)</label>
+<hr><small>Tri donja klizača su <span class="pretp">pretpostavke (kalibracija)</span>.</small><div id="sl2"></div>
+</div>
+<div>
+<div class="card"><canvas id="cv" width="560" height="560"></canvas><div>Mjesec: <b id="tk">0</b> / 48 · <span style="color:#2a9d3f">■</span> pošten &lt;0,15 · <span style="color:#f08c00">■</span> 0,15–0,3 · <span style="color:#d62828">■</span> sklon ≥0,3 · <span style="color:#c2188a">■</span> uhvaćen · <span style="color:#d4a800">⌂</span> nastavnik</div>
+<div class="mon" id="mon"></div></div></div>
+<div class="card"><canvas id="pl" width="440" height="260"></canvas><div style="font-size:12px"><span style="color:#d62828">━</span> prosj. sklonost <span style="color:#f08c00">━</span> varali na roku <span style="color:#2a9d3f">━</span> bar jednom <span style="color:#1f77b4">━</span> prosj. znanje</div></div>
+</main>
+<div class="sec"><h2>Scenariji (isti kod, druge vrijednosti parametara)</h2>
+<button class="s" onclick="sc(0.1,0.2,false,0)">S1 osnovni</button><button class="s" onclick="sc(0.4,0.2,false,0)">S2 strog nadzor</button><button class="s" onclick="sc(0.1,0.5,false,0)">S3 stroga kazna</button><button class="s" onclick="sc(0.1,0.2,true,0)">S4 javna kazna</button><button class="s" onclick="sc(0.4,0.2,false,0.8)">S5 nadzor + AI</button>
+<p>Dugme postavlja parametre i radi setup. Za poređenje scenarija koristiti BehaviorSpace u NetLogo fajlu (10 ponavljanja po scenariju); jedno pokretanje nije dovoljno za zaključak.</p></div>
+<div class="sec"><h2>NetLogo Web</h2>
+<p>Preuzmi <a href="siranje-varanja.nlogox" download>siranje-varanja.nlogox</a>, otvori <a href="https://netlogoweb.org/launch" target="_blank" rel="noopener">netlogoweb.org/launch</a> i izaberi File → Upload (ili prevuci fajl). Okvir ispod učitava isti NetLogo Web; ako se ne prikaže (blokada ugrađivanja ili nema interneta), koristi link iznad.</p>
+<iframe src="https://netlogoweb.org/launch" title="NetLogo Web"></iframe></div>
+<script>
+const P={},defs=[["broj-studenti",20,200,100,10],["broj-prijatelja",1,6,3,1],["uticaj-vrsnjaka",0,1,.1,.01],["strogoca",.05,.5,.1,.05],["kazna",0,.5,.2,.05],["dostupnost-AI",0,1,0,.1]];
+const defs2=[["prirast-znanja",0,.5,.15,.01],["tezina-ocjene",0,1,.5,.05],["nagrada-varanja",0,.2,.05,.01]];
+function mk(id,d){const el=document.getElementById(id);d.forEach(([n,a,b,v,s])=>{P[n]=v;const l=document.createElement('label');l.innerHTML=n+': <b id="v_'+n+'">'+v+'</b><input type="range" min="'+a+'" max="'+b+'" step="'+s+'" value="'+v+'" id="r_'+n+'">';el.appendChild(l);l.querySelector('input').oninput=e=>{P[n]=+e.target.value;document.getElementById('v_'+n).textContent=P[n]}})}
+mk('sl',defs);mk('sl2',defs2);
+let seed=1;function rnd(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+function gauss(m,s){let u=0,v=0;while(!u)u=rnd();v=rnd();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+const cl=x=>Math.max(0,Math.min(1,x)),mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0,W=16;
+let S=[],T=[],tick=0,hist=[],timer=null;
+function setup(){stop();seed=document.getElementById('fiks').checked?146:(Math.random()*1e9|0);const N=P['broj-studenti'],k=P['broj-prijatelja'];tick=0;hist=[];
+ S=[];for(let i=0;i<N;i++)S.push({x:rnd()*2*W-W,y:rnd()*2*W-W,sk:cl(gauss(.2,.1)),ig:cl(gauss(.5,.2)),zn:.1,oc:.1,bv:0,varao:false,vr:false,uh:false,nb:new Set()});
+ T=[[-13,10],[13,10],[-13,-10],[13,-10]].map(p=>({x:p[0],y:p[1],s:cl(gauss(P.strogoca,.05))}));
+ S.forEach((a,i)=>{const d=S.map((b,j)=>[Math.hypot(a.x-b.x,a.y-b.y),j]).filter(e=>e[1]!=i).sort((p,q)=>p[0]-q[0]).slice(0,2*k).map(e=>e[1]);
+  for(let c=0;c<k&&d.length;c++){const j=d.splice(rnd()*d.length|0,1)[0];a.nb.add(j);S[j].nb.add(i)}});
+ draw()}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function step(){if(!S.length||tick>=48)return;const p=P;
+ shuffle(S).forEach(a=>{const ang=rnd()*2*Math.PI,nx=a.x+.5*Math.cos(ang),ny=a.y+.5*Math.sin(ang);if(Math.abs(nx)<=W&&Math.abs(ny)<=W){a.x=nx;a.y=ny}
+  if(a.nb.size){const f=S[[...a.nb][rnd()*a.nb.size|0]];a.sk=cl(a.sk+(f.sk-a.sk)*(1-a.ig)*p['uticaj-vrsnjaka'])}});
+ if((tick+1)%6==0){const ai=p['dostupnost-AI'];S.forEach(a=>{a.uh=false;a.vr=false});
+  shuffle(S).forEach(a=>{const n=T[rnd()*4|0],pp=Math.min(1,a.sk*(1+2.7*ai)*(1-n.s));
+   if(rnd()<pp){a.vr=true;a.varao=true;if(rnd()<n.s*(1-.5*ai)){a.uh=true;a.oc+=p['tezina-ocjene']*(0-a.oc)}
+    else{a.bv++;a.zn+=p['prirast-znanja']*.2*(1-a.zn);a.oc+=p['tezina-ocjene']*(a.zn+.7*(1-a.zn)-a.oc);a.sk=cl(a.sk+p['nagrada-varanja']*(1-a.ig))}}
+   else{a.zn+=p['prirast-znanja']*(1-a.zn);a.oc+=p['tezina-ocjene']*(a.zn-a.oc)}});
+  const jav=document.getElementById('javna').checked;
+  S.filter(a=>a.uh).forEach(a=>{a.sk=cl(a.sk-p.kazna*(1-a.ig));a.nb.forEach(j=>{S[j].sk=cl(S[j].sk-.5*p.kazna*(1-S[j].ig))});
+   if(jav)S.forEach(o=>{if(o!==a)o.sk=cl(o.sk-.1*p.kazna*(1-o.ig))})})}
+ tick++;hist.push(m());draw();if(tick>=48)stop()}
+function m(){const N=S.length,v=S.filter(a=>a.vr).length,fr=a=>{let c=0;a.nb.forEach(j=>{if(S[j].varao)c++});return c/a.nb.size};
+ const vs=S.filter(a=>a.varao&&a.nb.size),ps=S.filter(a=>!a.varao&&a.nb.size);
+ return{sk:mean(S.map(a=>a.sk)),rok:v/N,bar:S.filter(a=>a.varao).length/N,uh:v?S.filter(a=>a.uh).length/v:0,jaz:mean(S.map(a=>a.oc-a.zn)),zn:mean(S.map(a=>a.zn)),gr:vs.length&&ps.length?mean(vs.map(fr))-mean(ps.map(fr)):0}}
+function draw(){const c=document.getElementById('cv'),g=c.getContext('2d'),k=c.width/(2*W+2);g.fillStyle='#e8e8e8';g.fillRect(0,0,c.width,c.height);
+ const X=x=>(x+W+1)*k,Y=y=>(W+1-y)*k;g.strokeStyle='#999';g.lineWidth=.6;
+ S.forEach(a=>a.nb.forEach(j=>{if(j>S.indexOf(a)){g.beginPath();g.moveTo(X(a.x),Y(a.y));g.lineTo(X(S[j].x),Y(S[j].y));g.stroke()}}));
+ T.forEach(t=>{g.fillStyle='#d4a800';g.fillRect(X(t.x)-12,Y(t.y)-12,24,24)});
+ S.forEach(a=>{g.fillStyle=a.uh?'#c2188a':a.sk>=.3?'#d62828':a.sk>=.15?'#f08c00':'#2a9d3f';g.beginPath();g.arc(X(a.x),Y(a.y),6,0,7);g.fill()});
+ document.getElementById('tk').textContent=tick;const q=S.length?m():{sk:0,rok:0,bar:0,uh:0,jaz:0,zn:0,gr:0};
+ document.getElementById('mon').innerHTML=[["prosj. sklonost",q.sk],["varali na roku",q.rok],["bar jednom",q.bar],["uhvaćeni",q.uh],["jaz",q.jaz],["znanje",q.zn],["grupisanje",q.gr]].map(e=>'<div>'+e[0]+'<b>'+e[1].toFixed(3)+'</b></div>').join('');
+ const pc=document.getElementById('pl'),h=pc.getContext('2d');h.clearRect(0,0,440,260);h.strokeStyle='#bbb';h.strokeRect(30,10,400,220);h.fillStyle='#555';h.font='11px sans-serif';h.fillText('1.0',5,18);h.fillText('0',15,230);h.fillText('mjesec 0 → 48',180,250);
+ [['sk','#d62828'],['rok','#f08c00'],['bar','#2a9d3f'],['zn','#1f77b4']].forEach(([key,col])=>{h.strokeStyle=col;h.beginPath();hist.forEach((q,i)=>{const x=30+(i+1)/48*400,y=230-Math.max(0,Math.min(1,q[key]))*220;i?h.lineTo(x,y):h.moveTo(x,y)});h.stroke()})}
+function toggle(){if(timer)stop();else{if(!S.length)setup();timer=setInterval(step,120);document.getElementById('bgo').textContent='stop'}}
+function stop(){clearInterval(timer);timer=null;document.getElementById('bgo').textContent='go'}
+function setv(n,v){P[n]=v;const r=document.getElementById('r_'+n);r.value=v;document.getElementById('v_'+n).textContent=v}
+function sc(s,k,j,a){setv('strogoca',s);setv('kazna',k);setv('dostupnost-AI',a);document.getElementById('javna').checked=j;setup()}
+setup();
+</script></body></html>
