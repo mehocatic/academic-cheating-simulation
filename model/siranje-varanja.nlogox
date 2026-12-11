@@ -189,6 +189,21 @@ to-report ogranici [x]
   report max list 0 (min list 1 x)
 end
 
+; ---------------------------------------------------------------------
+; MJERE
+; ---------------------------------------------------------------------
+to-report udio-varalica-na-roku
+  report count studenti with [vara-na-roku?] / count studenti
+end
+
+to-report udio-bar-jednom
+  report count studenti with [varao?] / count studenti
+end
+
+to-report prosjecna-sklonost
+  report mean [sklonost-varanju] of studenti
+end
+
 ]]></code>
   <widgets>
   </widgets>
