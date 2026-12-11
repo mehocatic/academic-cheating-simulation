@@ -1,0 +1,11 @@
+# NetLogo / BehaviorSpace output
+*.csv
+*.nlogo~
+*.nlogox~
+*.nlogo3d~
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
