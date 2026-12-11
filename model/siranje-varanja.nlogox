@@ -28,6 +28,24 @@ nastavnici-own [
   strogoca-n         ; šansa otkrivanja kod ovog nastavnika
 ]
 
+; ---------------------------------------------------------------------
+; SETUP
+; ---------------------------------------------------------------------
+to setup
+  clear-all
+  if fiksno-sjeme? [ random-seed sjeme ]   ; za BehaviorSpace isključiti, inače sva ponavljanja daju isto
+  postavi-svijet
+  postavi-nastavnike
+  postavi-studente
+  postavi-prijateljstva
+  boje
+  reset-ticks
+end
+
+to postavi-svijet
+  ask patches [ set pcolor 9 ]
+end
+
 ]]></code>
   <widgets>
   </widgets>
