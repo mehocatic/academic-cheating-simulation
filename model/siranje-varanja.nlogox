@@ -46,6 +46,21 @@ to postavi-svijet
   ask patches [ set pcolor 9 ]
 end
 
+to postavi-nastavnike
+  ; 4 nepokretna nastavnika (jedan po predmetu), fiksno u uglovima
+  let pozicije [[-13 10] [13 10] [-13 -10] [13 -10]]
+  foreach pozicije [ p ->
+    create-nastavnici 1 [
+      setxy (item 0 p) (item 1 p)
+      set shape "house"
+      set size 2
+      set color yellow
+      ; [IZVOR] strogoća = šansa otkrivanja; odstupanje po nastavniku random-normal strogoca 0.05
+      set strogoca-n ogranici random-normal strogoca 0.05
+    ]
+  ]
+end
+
 ]]></code>
   <widgets>
   </widgets>
