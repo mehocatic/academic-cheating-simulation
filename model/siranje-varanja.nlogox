@@ -1145,4 +1145,24 @@ McCabe i Treviño (1993); Carrell i sar. (2008); Ljevak i sar. (2021); Tittle i 
     </shape>
   </linkShapes>
   <previewCommands>setup repeat 48 [ go ]</previewCommands>
+  <experiments>
+    <experiment name="scenariji-S1-S5" repetitions="10" sequentialRunOrder="true" runMetricsEveryStep="true" timeLimit="48">
+      <setup>setup</setup>
+      <go>go</go>
+      <metrics>
+        <metric>prosjecna-sklonost</metric>
+        <metric>udio-varalica-na-roku</metric>
+        <metric>udio-bar-jednom</metric>
+        <metric>udio-uhvacenih</metric>
+        <metric>prosjecan-jaz</metric>
+        <metric>prosjecno-znanje</metric>
+        <metric>grupisanje</metric>
+      </metrics>
+      <constants>
+        <enumeratedValueSet variable="fiksno-sjeme?"><value value="false"></value></enumeratedValueSet>
+      </constants>
+      <subExperiments>
+      </subExperiments>
+    </experiment>
+  </experiments>
 </model>
