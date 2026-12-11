@@ -217,6 +217,18 @@ to-report prosjecno-znanje
   report mean [znanje] of studenti
 end
 
+to-report udio-varalica-medju-prijateljima
+  ; (u kontekstu studenta)
+  report (count prijateljstvo-neighbors with [varao?]) / (count prijateljstvo-neighbors)
+end
+
+; prosjek udjela varalica među prijateljima varalica minus isto za poštene
+to-report grupisanje
+  let varalice studenti with [varao? and any? prijateljstvo-neighbors]
+  let postene studenti with [not varao? and any? prijateljstvo-neighbors]
+  if not any? varalice or not any? postene [ report 0 ]
+  report (mean [udio-varalica-medju-prijateljima] of varalice) - (mean [udio-varalica-medju-prijateljima] of postene)
+end
 ]]></code>
   <widgets>
   </widgets>
