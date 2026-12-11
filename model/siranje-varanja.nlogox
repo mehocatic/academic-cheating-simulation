@@ -235,6 +235,11 @@ end
     <button x="10" y="10" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="80" display="setup">setup</button>
     <button x="95" y="10" height="40" disableUntilTicks="true" forever="true" kind="Observer" display="go" width="80">go</button>
     <button x="180" y="10" height="40" disableUntilTicks="true" forever="false" kind="Observer" display="go (1 mjesec)" width="110">go</button>
+    <switch x="10" y="60" height="40" width="170" display="fiksno-sjeme?" variable="fiksno-sjeme?" on="false"></switch>
+    <input x="190" multiline="false" y="55" height="60" variable="sjeme" type="number" width="100">146.0</input>
+    <slider x="10" step="10" y="120" max="200" width="170" display="broj-studenti" height="50" min="20" direction="Horizontal" default="100" variable="broj-studenti"></slider>
+    <slider x="10" step="1" y="172" max="6" width="170" display="broj-prijatelja" height="50" min="1" direction="Horizontal" default="3" variable="broj-prijatelja"></slider>
+    <slider x="10" step="0.01" y="224" max="1" width="170" display="uticaj-vrsnjaka" height="50" min="0" direction="Horizontal" default="0.1" variable="uticaj-vrsnjaka"></slider>
   </widgets>
   <info></info>
   <turtleShapes></turtleShapes>
