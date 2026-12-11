@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<model version="NetLogo 7.0.4" snapToGrid="true">
+  <code><![CDATA[; =====================================================================
+; ŠIRENJE VARANJA NA FAKULTETU  (MIS, FIT UNMO 2026/27)
+; 1 tick = 1 mjesec · ispitni rok svakih 6 tickova · 48 tickova = 4 godine
+;
+; OZNAKE:  [IZVOR]   vrijednost/pravilo preuzeto iz opisa modela tima
+;          [PRETP.]  PRETPOSTAVKA / PRIJEDLOG formule (Claude) - nema
+;                    direktnog izvora, tim treba potvrditi ili promijeniti
+; =====================================================================
+
+breed [studenti student]
+breed [nastavnici nastavnik]
+undirected-link-breed [prijateljstva prijateljstvo]
+
+]]></code>
+  <widgets>
+  </widgets>
+  <info></info>
+  <turtleShapes></turtleShapes>
+  <linkShapes></linkShapes>
+</model>
