@@ -1162,6 +1162,18 @@ McCabe i Treviño (1993); Carrell i sar. (2008); Ljevak i sar. (2021); Tittle i 
         <enumeratedValueSet variable="fiksno-sjeme?"><value value="false"></value></enumeratedValueSet>
       </constants>
       <subExperiments>
+        <subExperiment>
+          <enumeratedValueSet variable="strogoca"><value value="0.1"></value></enumeratedValueSet>
+          <enumeratedValueSet variable="kazna"><value value="0.2"></value></enumeratedValueSet>
+          <enumeratedValueSet variable="javna-kazna?"><value value="false"></value></enumeratedValueSet>
+          <enumeratedValueSet variable="dostupnost-AI"><value value="0"></value></enumeratedValueSet>
+        </subExperiment>
+        <subExperiment>
+          <enumeratedValueSet variable="strogoca"><value value="0.4"></value></enumeratedValueSet>
+          <enumeratedValueSet variable="kazna"><value value="0.2"></value></enumeratedValueSet>
+          <enumeratedValueSet variable="javna-kazna?"><value value="false"></value></enumeratedValueSet>
+          <enumeratedValueSet variable="dostupnost-AI"><value value="0"></value></enumeratedValueSet>
+        </subExperiment>
       </subExperiments>
     </experiment>
   </experiments>
