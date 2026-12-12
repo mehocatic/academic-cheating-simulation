@@ -556,6 +556,42 @@ function drawAll(){drawScene(performance.now());drawCharts()}
    ===================================================================== */
 const charts={};
 function prep(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return[g,w,h]}
+function axes(g,w,h,L,R,Tp,B,ymax,xlabel,ytick){const NI=5;
+ g.font="11px system-ui,sans-serif";g.fillStyle="#6b7587";g.strokeStyle="#e8ecf3";g.lineWidth=1;g.textAlign="right";g.textBaseline="middle";
+ for(let i=0;i<=NI;i++){const y=Tp+(h-Tp-B)*(1-i/NI);g.beginPath();g.moveTo(L,y);g.lineTo(w-R,y);g.stroke();g.fillText(ytick(ymax*i/NI),L-6,y)}
+}
+function lineChart(id,series,opt){
+ const c=$(id),[g,w,h]=prep(c),L=38,R=10,Tp=8,B=32,ymax=opt.ymax||1;
+ axes(g,w,h,L,R,Tp,B,ymax,"",v=>v.toFixed(ymax<=1?1:0));
+ const xs=m=>L+(w-L-R)*m/48,ys=v=>Tp+(h-Tp-B)*(1-Math.max(0,Math.min(ymax,v))/ymax);
+ g.textAlign="center";g.textBaseline="top";g.fillStyle="#6b7587";
+ for(let m=0;m<=48;m+=6){g.fillText(m,xs(m),h-B+6);if(m>0&&opt.exams){g.fillStyle="#f2b70522";g.fillRect(xs(m)-1.5,Tp,3,h-Tp-B);g.fillStyle="#6b7587"}}
+ g.fillText("mjesec",w/2,h-13);
+ series.forEach(s=>{
+  const draw=(data,dash,al)=>{if(!data.length)return;g.globalAlpha=al;g.strokeStyle=s.col;g.lineWidth=dash?1.6:2.6;g.setLineDash(dash?[5,4]:[]);g.lineJoin="round";g.beginPath();
+   const pts=[[0,s.v0===undefined?0:s.v0],...data.map((v,i)=>[i+1,v])];
+   pts.forEach(([m,v],i)=>{const x=xs(m),y=ys(v);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();g.setLineDash([]);g.globalAlpha=1};
+  if(s.ghost)draw(s.ghost,true,.55);
+  draw(s.data,false,1);
+  if(s.data.length){const m=s.data.length,v=s.data[m-1];g.fillStyle=s.col;g.beginPath();g.arc(xs(m),ys(v),3.5,0,7);g.fill()}
+ });
+ charts[id]={type:"line",series,xs,L,R,w,h,ymax,fmt:opt.fmt||(v=>v.toFixed(3))};
+}
+function drawCharts(){
+ if(!sim)return;
+ const H=sim.hist.slice(0,shownLen);
+ const g2=ghost||{};
+ lineChart("c1",[
+  {name:"prosj. sklonost",col:"#e03131",data:H.map(q=>q.sk),ghost:g2.sk,v0:sim0.sk},
+  {name:"varali na roku",col:"#f59f00",data:H.map(q=>q.rok),ghost:g2.rok,v0:0},
+  {name:"bar jednom varali",col:"#2fa84f",data:H.map(q=>q.bar),ghost:g2.bar,v0:0}],{exams:true});
+ $("l1").innerHTML=[["#e03131","prosj. sklonost"],["#f59f00","varali na roku"],["#2fa84f","bar jednom varali"]].map(s=>`<span><i style="background:${s[0]}"></i>${s[1]}</span>`).join("");
+ lineChart("c2",[
+  {name:"prosj. znanje",col:"#1c7ed6",data:H.map(q=>q.zn),ghost:g2.zn,v0:.1},
+  {name:"jaz (ocjena − znanje)",col:"#9c36b5",data:H.map(q=>q.jaz),ghost:g2.jaz,v0:0}],{exams:true});
+ $("l2").innerHTML=[["#1c7ed6","prosj. znanje"],["#9c36b5","prosj. jaz (ocjena − znanje)"]].map(s=>`<span><i style="background:${s[0]}"></i>${s[1]}</span>`).join("");
+ histChart();examChart();
+}
 </script>
 </body>
 </html>
