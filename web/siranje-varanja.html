@@ -213,6 +213,36 @@ footer{color:var(--mut);font-size:12.5px;padding:10px 16px 34px;max-width:1280px
 </section>
 
 <!-- ====================== MODEL ====================== -->
+<section id="model">
+ <h2>Kako model radi</h2>
+ <p class="lead">Tri vrste agenata: studenti (pokretni), nastavnici (4, nepokretni) i veze prijateljstva. Svaki studentski atribut je u rasponu 0–1.</p>
+ <div class="cols3">
+  <div class="card"><h3>I1: student i student</h3>
+   <p style="margin:0;font-size:13.5px">Svaki mjesec student razgovara s jednim slučajnim prijateljem i njegova sklonost se približava prijateljevoj. Manje popustljiv je onaj s većim integritetom.</p>
+   <div class="formula">sklonost += (sklonost_prijatelja − sklonost) · (1 − integritet) · uticaj-vrsnjaka</div>
+  </div>
+  <div class="card"><h3>I2: nastavnik i student (rok)</h3>
+   <p style="margin:0;font-size:13.5px">Svaki rok student polaže kod jednog slučajnog nastavnika sa strogoćom <i>s</i>.</p>
+   <div class="formula">šansa pokušaja = min(1, sklonost · (1 + 2,7·AI) · (1 − s))
+šansa otkrivanja = s · (1 − 0,5·AI)</div>
+   <p class="hint" style="margin:0">Obje formule su <span class="pretp">pretpostavke</span> tima. Faktor 2,7 dolazi iz podatka da dnevni korisnici AI-ja varaju 3,7 puta češće (Science 2026).</p>
+  </div>
+  <div class="card"><h3>Tri ishoda na roku</h3>
+   <ul style="margin:0;padding-left:18px;font-size:13.5px">
+    <li><b style="color:var(--ok)">Ne vara:</b> znanje i ocjena rastu.</li>
+    <li><b style="color:var(--bad)">Vara, neotkriven:</b> ocjena raste, znanje jedva, sklonost malo raste.</li>
+    <li><b style="color:var(--caught)">Vara, uhvaćen:</b> pada ispit, sklonost mu pada za kaznu, prijateljima za pola kazne; uz javnu kaznu svima malo.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Mreža prijatelja</h3>
+  <p style="margin:0;font-size:13.5px"><span class="pretp">Pretpostavka:</span> svaki student napravi <i>broj-prijatelja</i> veza sa slučajno izabranim studentima među 2 · <i>broj-prijatelja</i> najbližih u trenutku setup-a. Zato je mreža grupisana (prijatelji su „iz iste klupe”), a prosječan student ima oko dvostruko više prijatelja. Kretanje po fakultetu je samo vizuelno i ne mijenja mrežu.</p>
+ </div>
+ <div class="note" style="margin-top:16px"><b>Napomena:</b> ova stranica sadrži JavaScript izvedbu istih pravila kao NetLogo model (<code>siranje-varanja.nlogox</code>) da bi radila odmah u pregledniku, bez instalacije. Referentni model je NetLogo fajl. Pravila označena kao <span class="pretp">PRETP.</span> nemaju izvor i tim ih treba potvrditi ili promijeniti. Reference: McCabe i Treviño (1993); Carrell i sar. (2008); Ljevak i sar. (2021); Tittle i Rowe (1973); Kiralj (2022); Science (2026). Tačne navode treba dopuniti u radu.</div>
+</section>
+
+<!-- ====================== NETLOGO WEB ====================== -->
 </div>
 </body>
 </html>
