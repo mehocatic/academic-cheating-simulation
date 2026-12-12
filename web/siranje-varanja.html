@@ -59,6 +59,15 @@ button:disabled{opacity:.5;cursor:default}
 .tile small{display:block;color:var(--mut);font-size:11.5px;line-height:1.2}
 .tile b{font-size:20px;font-variant-numeric:tabular-nums;font-weight:600}
 .sl{margin:9px 0 0;font-size:13px}
+.sl .row{display:flex;justify-content:space-between;gap:8px}
+.sl .nm{font-weight:600;cursor:help}
+.sl .nm.pr::after{content:" (pretp.)";font-size:11px;color:#a05a00;font-weight:400}
+.sl .val{font-variant-numeric:tabular-nums;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--act)}
+.grp{font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin:14px 0 0}
+.grp:first-of-type{margin-top:0}
+details summary{cursor:pointer;font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin-top:14px}
+.hint{font-size:12px;color:var(--mut);margin-top:4px}
 </style>
 </head>
 <body>
