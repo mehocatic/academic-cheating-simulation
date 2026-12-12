@@ -367,6 +367,16 @@ function mkSliders(host,defs){
  });
 }
 mkSliders($("slA"),SL_A);mkSliders($("slB"),SL_B);mkSliders($("slC"),SL_C);
+function setv(n,v){P[n]=v;$("r_"+n).value=v;$("v_"+n).textContent=v}
+function markChip(id){document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("act",c.dataset.id===id))}
+SCEN.forEach(s=>{
+ const b=document.createElement("button");b.className="chip";b.dataset.id=s.id;
+ b.innerHTML=`<b>${s.id}</b> ${s.name}`;b.title=`strogoca ${s.strogoca}, kazna ${s.kazna}, javna-kazna? ${s.javna?"da":"ne"}, AI ${s.ai}`;
+ b.onclick=()=>{setv("strogoca",s.strogoca);setv("kazna",s.kazna);setv("dostupnost-AI",s.ai);$("javna").checked=s.javna;doSetup();markChip(s.id)};
+ $("chips").appendChild(b);
+});
+const TILES=[["prosj. sklonost","sk","t1"],["varali na roku","rok","t2"],["bar jednom varali","bar","t2"],["uhvaćeni (udio)","uh","t4"],
+ ["uhvaćeno ukupno","uk","t4",0],["prosj. znanje","zn","t5"],["prosj. jaz","jaz","t5"],["grupisanje","gr","t3"]];
 </script>
 </body>
 </html>
