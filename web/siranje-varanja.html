@@ -640,6 +640,23 @@ document.addEventListener("mousemove",e=>{
  tip.style.display="block";tip.style.left=(e.clientX+14)+"px";tip.style.top=(e.clientY+14)+"px";
 });
 
+/* =====================================================================
+   6. KONTROLA SIMULACIJE
+   ===================================================================== */
+function doSetup(){
+ stopRun();
+ if(sim&&sim.hist.length>=1){ghost={sk:sim.hist.map(q=>q.sk),rok:sim.hist.map(q=>q.rok),bar:sim.hist.map(q=>q.bar),zn:sim.hist.map(q=>q.zn),jaz:sim.hist.map(q=>q.jaz)}}
+ const seed=$("fiks").checked?146:(Math.random()*1e9|0);
+ sim=new Sim(P,{seed,javna:$("javna").checked});sim0={sk:mean(sim.S.map(a=>a.sk))};
+ anim=null;shownLen=0;logCount=0;
+ sim.S.forEach(a=>{a.preState=stateOf(a)});initDisplay();
+ $("log").innerHTML="<div><em>Nova simulacija. Pokreni go.</em></div>";
+ $("banner").classList.remove("on");
+ buildScene(sim);updTimeline(0);updTiles(null);$("bGo").textContent="go";
+ const m=sim.metrics();updTiles(Object.assign({},m,{uk:0}));
+ drawAll();
+}
+function stopRun(){running=false;$("bGo").textContent="go"}
 </script>
 </body>
 </html>
