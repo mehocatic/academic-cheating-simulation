@@ -23,6 +23,15 @@ nav.top a:hover{color:var(--ink);text-decoration:underline}
 section{margin-top:34px;scroll-margin-top:16px}
 section>h2{font-size:21px;margin:0 0 4px}
 section>p.lead{margin:0 0 12px;color:var(--mut)}
+.grid-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media(max-width:1000px){.grid-main{grid-template-columns:1fr}}
+.stage-card{padding:12px}
+.stage-top{margin-bottom:8px}
+.stage-top .title{font-weight:700}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{font:inherit;font-size:14px;padding:7px 14px;border:0;border-radius:3px;background:var(--act);color:#fff;cursor:pointer}
+button:hover{background:#3a4149}
+button.gold{background:var(--act)}
 </style>
 </head>
 <body>
