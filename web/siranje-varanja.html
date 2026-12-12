@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Širenje varanja na fakultetu – simulacija</title>
+<title>Širenje varanja na fakultetu - simulacija</title>
 <style>
 :root{--ink:#1f2328;--mut:#5f6670;--bg:#fff;--panel:#f4f4f1;--ok:#2fa84f;--mid:#f59f00;--bad:#e03131;--caught:#c2188a;--act:#1f2328;--gold:#f2b705}
 *{box-sizing:border-box}
@@ -112,7 +112,7 @@ footer{color:var(--mut);font-size:12.5px;padding:10px 16px 34px;max-width:1280px
  <p style="font-size:13px">Modeliranje i simulacije · FIT UNMO 2026/27 · Meho Ćatić, Aiša Redžić · 1 tick = 1 mjesec, 48 mjeseci, ispitni rok svakih 6 mjeseci, 100 studenata, 4 nastavnika</p>
 </header>
 <nav class="top">
- <a href="#simulacija">Simulacija</a><a href="#grafikoni">Grafikoni</a><a href="#scenariji">Scenariji S1–S5</a><a href="#model">Kako model radi</a><a href="#netlogo">NetLogo Web</a>
+ <a href="#simulacija">Simulacija</a><a href="#grafikoni">Grafikoni</a><a href="#scenariji">Scenariji S1-S5</a><a href="#model">Kako model radi</a><a href="#netlogo">NetLogo Web</a>
 </nav>
 
 <div class="wrap">
@@ -142,7 +142,7 @@ footer{color:var(--mut);font-size:12.5px;padding:10px 16px 34px;max-width:1280px
    </div>
    <div class="legend">
     <span><i class="dot" style="background:var(--ok)"></i>pošten (sklonost &lt; 0,15)</span>
-    <span><i class="dot" style="background:var(--mid)"></i>srednje (0,15–0,3)</span>
+    <span><i class="dot" style="background:var(--mid)"></i>srednje (0,15-0,3)</span>
     <span><i class="dot" style="background:var(--bad)"></i>sklon varanju (≥ 0,3)</span>
     <span><i class="dot" style="background:var(--caught)"></i>uhvaćen na zadnjem roku</span>
     <span><i class="dot" style="background:var(--gold)"></i>nastavnik</span>
@@ -169,7 +169,7 @@ footer{color:var(--mut);font-size:12.5px;padding:10px 16px 34px;max-width:1280px
     <div class="grp">Nadzor, kazna, AI</div>
     <div id="slB"></div>
     <details><summary>Kalibracija (pretpostavke tima)</summary>
-     <div class="hint">Za ove tri vrijednosti nema izvora; podešavaju se tako da u osnovnom scenariju 70–80% studenata bar jednom vara.</div>
+     <div class="hint">Za ove tri vrijednosti nema izvora; podešavaju se tako da u osnovnom scenariju 70-80% studenata bar jednom vara.</div>
      <div id="slC"></div>
     </details>
    </div>
@@ -188,17 +188,17 @@ footer{color:var(--mut);font-size:12.5px;padding:10px 16px 34px;max-width:1280px
  <div class="charts">
   <div class="card chart-card"><h3>Širenje varanja</h3><div class="sub">udio studenata i prosječna sklonost kroz 48 mjeseci</div><canvas id="c1"></canvas><div class="lg" id="l1"></div></div>
   <div class="card chart-card"><h3>Znanje i jaz</h3><div class="sub">jaz = ocjena − znanje (koliko ocjena prelazi stvarno znanje)</div><canvas id="c2"></canvas><div class="lg" id="l2"></div></div>
-  <div class="card chart-card"><h3>Raspodjela sklonosti varanju</h3><div class="sub">broj studenata po intervalu sklonosti, u boji stanja</div><canvas id="c3"></canvas><div class="lg"><span><i class="dot" style="background:var(--ok)"></i>&lt; 0,15</span><span><i class="dot" style="background:var(--mid)"></i>0,15–0,3</span><span><i class="dot" style="background:var(--bad)"></i>≥ 0,3</span></div></div>
+  <div class="card chart-card"><h3>Raspodjela sklonosti varanju</h3><div class="sub">broj studenata po intervalu sklonosti, u boji stanja</div><canvas id="c3"></canvas><div class="lg"><span><i class="dot" style="background:var(--ok)"></i>&lt; 0,15</span><span><i class="dot" style="background:var(--mid)"></i>0,15-0,3</span><span><i class="dot" style="background:var(--bad)"></i>≥ 0,3</span></div></div>
   <div class="card chart-card"><h3>Ispitni rokovi: ko vara, ko je uhvaćen</h3><div class="sub">broj studenata po roku</div><canvas id="c4"></canvas><div class="lg"><span><i style="background:var(--mid)"></i>varali na roku</span><span><i style="background:var(--caught)"></i>uhvaćeni</span></div></div>
  </div>
 </section>
 
 <!-- ====================== SCENARIJI ====================== -->
 <section id="scenariji">
- <h2>Poređenje scenarija S1–S5</h2>
+ <h2>Poređenje scenarija S1-S5</h2>
  <p class="lead">Isti kod, različite vrijednosti parametara. Dugme pokreće svaki scenarij 10 puta (kao BehaviorSpace eksperiment u NetLogo fajlu) i prikazuje prosjek ± standardnu devijaciju nakon 48 mjeseci. Jedno pokretanje nije dovoljno za zaključak.</p>
  <div class="card">
-  <div class="ctrl"><button id="bBatch" class="gold">Pokreni S1–S5 (5 × 10 ponavljanja)</button><span class="hint" id="batchInfo">Koristi trenutne vrijednosti klizača za okruženje i kalibraciju.</span></div>
+  <div class="ctrl"><button id="bBatch" class="gold">Pokreni S1-S5 (5 × 10 ponavljanja)</button><span class="hint" id="batchInfo">Koristi trenutne vrijednosti klizača za okruženje i kalibraciju.</span></div>
   <div class="progress"><i id="prog"></i></div>
   <div class="sc-grid" style="margin-top:14px">
    <div>
@@ -216,7 +216,7 @@ footer{color:var(--mut);font-size:12.5px;padding:10px 16px 34px;max-width:1280px
 <!-- ====================== MODEL ====================== -->
 <section id="model">
  <h2>Kako model radi</h2>
- <p class="lead">Tri vrste agenata: studenti (pokretni), nastavnici (4, nepokretni) i veze prijateljstva. Svaki studentski atribut je u rasponu 0–1.</p>
+ <p class="lead">Tri vrste agenata: studenti (pokretni), nastavnici (4, nepokretni) i veze prijateljstva. Svaki studentski atribut je u rasponu 0-1.</p>
  <div class="cols3">
   <div class="card"><h3>I1: student i student</h3>
    <p style="margin:0;font-size:13.5px">Svaki mjesec student razgovara s jednim slučajnim prijateljem i njegova sklonost se približava prijateljevoj. Manje popustljiv je onaj s većim integritetom.</p>
@@ -255,7 +255,7 @@ footer{color:var(--mut);font-size:12.5px;padding:10px 16px 34px;max-width:1280px
   <ol style="margin:0 0 10px;padding-left:20px;font-size:13.5px">
    <li>Preuzmi fajl <code>siranje-varanja.nlogox</code> (dugme iznad).</li>
    <li>Otvori NetLogo Web, izaberi <b>File → Upload</b> (ili prevuci fajl u prozor).</li>
-   <li>Klikni <b>setup</b>, pa <b>go</b>. Scenarije S1–S5 pokreni u NetLogo Desktop-u (Tools → BehaviorSpace).</li>
+   <li>Klikni <b>setup</b>, pa <b>go</b>. Scenarije S1-S5 pokreni u NetLogo Desktop-u (Tools → BehaviorSpace).</li>
   </ol>
   <iframe src="https://netlogoweb.org/launch" title="NetLogo Web" loading="lazy"></iframe>
   <div class="hint">Ako se okvir ne prikaže (blokada ugrađivanja ili nema interneta), koristi dugme „Otvori NetLogo Web u novoj kartici”.</div>
@@ -378,7 +378,7 @@ SCEN.forEach(s=>{
 });
 const TILES=[["prosj. sklonost","sk","t1"],["varali na roku","rok","t2"],["bar jednom varali","bar","t2"],["uhvaćeni (udio)","uh","t4"],
  ["uhvaćeno ukupno","uk","t4",0],["prosj. znanje","zn","t5"],["prosj. jaz","jaz","t5"],["grupisanje","gr","t3"]];
-$("tiles").innerHTML=TILES.map(t=>`<div class="tile ${t[2]}"><small>${t[0]}</small><b id="tl_${t[1]}">–</b></div>`).join("");
+$("tiles").innerHTML=TILES.map(t=>`<div class="tile ${t[2]}"><small>${t[0]}</small><b id="tl_${t[1]}">-</b></div>`).join("");
 $("tl").innerHTML=Array.from({length:48},(_,i)=>`<i class="${(i+1)%6===0?"ex":""}"></i>`).join("");
 function updTimeline(t){
  [...$("tl").children].forEach((c,i)=>{c.classList.toggle("done",i<t);c.classList.toggle("now",i===t-1)});
@@ -633,7 +633,7 @@ document.addEventListener("mousemove",e=>{
   tip.innerHTML=`<b>mjesec ${m}</b><br>`+rows.join("<br>");
  }else if(ch.type==="hist"){
   const i=Math.floor((x-ch.L)/(ch.w-ch.L-ch.R)*ch.NB);if(i<0||i>=ch.NB){tip.style.display="none";return}
-  tip.innerHTML=`sklonost ${(i/ch.NB).toFixed(2)}–${((i+1)/ch.NB).toFixed(2)}<br><b>${ch.bins[i]}</b> studenata`;
+  tip.innerHTML=`sklonost ${(i/ch.NB).toFixed(2)}-${((i+1)/ch.NB).toFixed(2)}<br><b>${ch.bins[i]}</b> studenata`;
  }else if(ch.type==="exam"){
   const i=Math.floor((x-ch.L)/ch.slot);const e=ch.ex[i];if(!e){tip.style.display="none";return}
   tip.innerHTML=`<b>rok ${e.rok}</b> (mjesec ${e.tick})<br>varalo: ${e.v} od ${e.n}<br>uhvaćeno: ${e.u}`;
