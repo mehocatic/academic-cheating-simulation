@@ -301,6 +301,15 @@ end
         <update>plot prosjecan-jaz</update>
       </pen>
     </plot>
+      <plot x="840" autoPlotX="false" yMax="30.0" autoPlotY="true" yAxis="studenata" y="430" xMin="0.0" height="200" legend="false" xMax="1.0" yMin="0.0" width="420" xAxis="sklonost-varanju" display="Raspodjela sklonosti varanju">
+      <setup>set-plot-x-range 0 1
+set-histogram-num-bars 20</setup>
+      <update></update>
+      <pen interval="0.05" mode="1" display="studenti" color="-2674135" legend="false">
+        <setup></setup>
+        <update>histogram [sklonost-varanju] of studenti</update>
+      </pen>
+    </plot>
   </widgets>
   <info>## ŠTA JE MODEL?
 
