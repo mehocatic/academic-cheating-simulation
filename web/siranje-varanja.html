@@ -549,6 +549,13 @@ function drawScene(now){
     rr(ctx,px-tw/2,py-K*.5,tw,K*.9,K*.3);ctx.fill();ctx.stroke();ctx.fillStyle=STCOL[3];ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(txt,px,py-K*.05)}});
  }
 }
+function drawAll(){drawScene(performance.now());drawCharts()}
+
+/* =====================================================================
+   5. GRAFIKONI
+   ===================================================================== */
+const charts={};
+function prep(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return[g,w,h]}
 </script>
 </body>
 </html>
