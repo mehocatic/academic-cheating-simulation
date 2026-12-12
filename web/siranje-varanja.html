@@ -267,6 +267,17 @@ footer{color:var(--mut);font-size:12.5px;padding:10px 16px 34px;max-width:1280px
 
 <script>
 "use strict";
+/* =====================================================================
+   1. PARAMETRI
+   ===================================================================== */
+const SL_A=[
+ ["broj-studenti",20,200,100,10,"Broj studenata u generaciji."],
+ ["broj-prijatelja",1,6,3,1,"Koliko prijatelja svaki student bira pri pravljenju mreže."],
+ ["uticaj-vrsnjaka",0,1,.1,.01,"Koliko brzo se sklonost približava prijateljevoj (I1)."]];
+const SL_B=[
+ ["strogoca",.05,.5,.1,.05,"Prosječna strogoća nastavnika = šansa otkrivanja varanja."],
+ ["kazna",0,.5,.2,.05,"Za koliko pada sklonost uhvaćenog (prijateljima polovina)."],
+ ["dostupnost-AI",0,1,0,.1,"0 = nema AI-ja, 1 = svi ga koriste. AI povećava pokušaje (do 3,7 puta) i smanjuje otkrivanje."]];
 </script>
 </body>
 </html>
