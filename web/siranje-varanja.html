@@ -181,6 +181,18 @@ footer{color:var(--mut);font-size:12.5px;padding:10px 16px 34px;max-width:1280px
 </section>
 
 <!-- ====================== GRAFIKONI ====================== -->
+<section id="grafikoni">
+ <h2>Grafikoni</h2>
+ <p class="lead">Isprekidana linija je prethodno pokretanje (za poređenje dva podešavanja). Pređi mišem preko grafikona za vrijednosti.</p>
+ <div class="charts">
+  <div class="card chart-card"><h3>Širenje varanja</h3><div class="sub">udio studenata i prosječna sklonost kroz 48 mjeseci</div><canvas id="c1"></canvas><div class="lg" id="l1"></div></div>
+  <div class="card chart-card"><h3>Znanje i jaz</h3><div class="sub">jaz = ocjena − znanje (koliko ocjena prelazi stvarno znanje)</div><canvas id="c2"></canvas><div class="lg" id="l2"></div></div>
+  <div class="card chart-card"><h3>Raspodjela sklonosti varanju</h3><div class="sub">broj studenata po intervalu sklonosti, u boji stanja</div><canvas id="c3"></canvas><div class="lg"><span><i class="dot" style="background:var(--ok)"></i>&lt; 0,15</span><span><i class="dot" style="background:var(--mid)"></i>0,15–0,3</span><span><i class="dot" style="background:var(--bad)"></i>≥ 0,3</span></div></div>
+  <div class="card chart-card"><h3>Ispitni rokovi: ko vara, ko je uhvaćen</h3><div class="sub">broj studenata po roku</div><canvas id="c4"></canvas><div class="lg"><span><i style="background:var(--mid)"></i>varali na roku</span><span><i style="background:var(--caught)"></i>uhvaćeni</span></div></div>
+ </div>
+</section>
+
+<!-- ====================== SCENARIJI ====================== -->
 </div>
 </body>
 </html>
