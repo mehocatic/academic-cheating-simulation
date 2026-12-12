@@ -325,7 +325,12 @@ Agentni model širenja varanja među studentima jedne generacije kroz četiri go
 - I1 (svaki tick): sklonost studenta se približava sklonosti jednog slučajnog prijatelja, težina (1 - integritet) * uticaj-vrsnjaka.
 - I2 (ispitni rok): student kod slučajnog nastavnika odlučuje da li vara. Tri ishoda: ne vara (znanje i ocjena rastu), vara neuhvaćen (ocjena raste, znanje jedva, sklonost malo raste), vara uhvaćen (pada ispit, sklonost mu pada za kaznu, prijateljima za pola kazne; uz javnu kaznu svima malo).
 
-Boje: zelena = pošten (sklonost &lt; 0,15), narandžasta (0,15 do 0,3), crvena = sklon varanju (&gt;= 0,3), magenta = uhvaćen na posljednjem roku.
+PRIKAZ
+
+- Svijet je fakultet: u četiri ugla su učionice (svijetložuta polja) sa nastavnicima (žute kuće, broj iznad kuće je strogoća), u sredini je okrugli hol.
+- Boje studenata: zelena = pošten (sklonost &lt; 0,15), narandžasta (0,15 do 0,3), crvena = sklon varanju (&gt;= 0,3), magenta s oznakom ! = uhvaćen na posljednjem roku.
+- Linija prijateljstva je crvena kad su oba prijatelja već varala (bar jednom pokušala), inače siva. Kretanje je samo vizuelno.
+- Monitori: prosjek sklonosti, udjeli varalica, uhvaćeni (udio i ukupno), znanje, jaz, grupisanje. Grafikoni: širenje varanja, znanje i jaz, histogram sklonosti.
 
 ## KAKO KORISTITI
 
