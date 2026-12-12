@@ -167,6 +167,7 @@ to ispitni-rok
 
   ; posljedice kazne (nakon što svi polažu)
   ask studenti with [uhvacen?] [
+    set ukupno-uhvacenih ukupno-uhvacenih + 1
     ; [IZVOR] sklonost uhvaćenog pada za kaznu; [PRETP.] množi se sa (1 - integritet)
     set sklonost-varanju ogranici (sklonost-varanju - kazna * (1 - integritet))
     ; [IZVOR] prijateljima pada polovina kazne
