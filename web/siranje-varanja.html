@@ -278,6 +278,21 @@ const SL_B=[
  ["strogoca",.05,.5,.1,.05,"Prosječna strogoća nastavnika = šansa otkrivanja varanja."],
  ["kazna",0,.5,.2,.05,"Za koliko pada sklonost uhvaćenog (prijateljima polovina)."],
  ["dostupnost-AI",0,1,0,.1,"0 = nema AI-ja, 1 = svi ga koriste. AI povećava pokušaje (do 3,7 puta) i smanjuje otkrivanje."]];
+const SL_C=[
+ ["prirast-znanja",0,.5,.15,.01,"Koliko znanje raste na ispitu kad student ne vara."],
+ ["tezina-ocjene",0,1,.5,.05,"Težina novog rezultata u pomičnom prosjeku ocjene."],
+ ["nagrada-varanja",0,.2,.05,.01,"Za koliko raste sklonost nakon neotkrivenog varanja."]];
+const P={};
+const SCEN=[
+ {id:"S1",name:"osnovni",strogoca:.1,kazna:.2,javna:false,ai:0,col:"#4c6ef5"},
+ {id:"S2",name:"strog nadzor",strogoca:.4,kazna:.2,javna:false,ai:0,col:"#12b886"},
+ {id:"S3",name:"stroga kazna",strogoca:.1,kazna:.5,javna:false,ai:0,col:"#f59f00"},
+ {id:"S4",name:"javna kazna",strogoca:.1,kazna:.2,javna:true,ai:0,col:"#c2188a"},
+ {id:"S5",name:"nadzor + AI",strogoca:.4,kazna:.2,javna:false,ai:.8,col:"#e03131"}];
+
+/* =====================================================================
+   2. ENGINE (ista pravila kao NetLogo model)
+   ===================================================================== */
 </script>
 </body>
 </html>
