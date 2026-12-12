@@ -485,6 +485,13 @@ function bubble(g,px,py,glyph,col,sc,pulse){
 
 /* ---------- stanje animacije ---------- */
 let sim=null,running=false,nextAt=0,anim=null,shownLen=0,ghost=null,logCount=0;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const speedF=()=>[.6,.8,1,1.6,2.6,4][+$("speed").value-1];
+function resize(){
+ const box=cv.parentElement,w=box.clientWidth;DPR=Math.min(2,devicePixelRatio||1);
+ SZ=Math.round(w*DPR);cv.width=SZ;cv.height=SZ;K=SZ/SPAN;
+ if(sim){buildScene(sim)}
+}
 </script>
 </body>
 </html>
