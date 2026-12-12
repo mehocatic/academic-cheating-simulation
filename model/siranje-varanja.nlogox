@@ -64,6 +64,8 @@ to postavi-nastavnike
       set color yellow
       ; [IZVOR] strogoća = šansa otkrivanja; odstupanje po nastavniku random-normal strogoca 0.05
       set strogoca-n ogranici random-normal strogoca 0.05
+      set label precision strogoca-n 2   ; prikaz strogoće iznad nastavnika
+      set label-color black
     ]
   ]
 end
