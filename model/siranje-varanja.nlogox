@@ -288,6 +288,7 @@ end
         <update>plot udio-bar-jednom</update>
       </pen>
     </plot>
+    <monitor x="724" precision="0" y="515" height="60" fontSize="11" width="103" display="Uhvaćeno ukupno">ukupno-uhvacenih</monitor>
     <plot x="840" autoPlotX="true" yMax="1.0" autoPlotY="true" yAxis="vrijednost" y="220" xMin="0.0" height="200" legend="true" xMax="48.0" yMin="0.0" width="420" xAxis="mjesec" display="Znanje i ocjena">
       <setup></setup>
       <update></update>
