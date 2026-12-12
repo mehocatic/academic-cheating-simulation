@@ -492,6 +492,63 @@ function resize(){
  SZ=Math.round(w*DPR);cv.width=SZ;cv.height=SZ;K=SZ/SPAN;
  if(sim){buildScene(sim)}
 }
+addEventListener("resize",()=>{resize();drawAll()});
+
+function initDisplay(){sim.S.forEach(a=>{a.dx=a.x;a.dy=a.y;a.col=STCOL[stateOf(a)];a.vis=0})}
+function seatAnimTarget(a,tt){ // tt: napredak 0..1 animacije roka
+ if(tt<.78&&a.seat)return a.seat;return[a.x,a.y];
+}
+function drawScene(now){
+ if(!sim||!sceneBG)return;
+ ctx.clearRect(0,0,SZ,SZ);ctx.drawImage(sceneBG,0,0);
+ const tt=anim?Math.min(1,(now-anim.t0)/anim.dur):1;
+ const exam=!!anim;
+ // sjaj učionica
+ if(exam){sim.T.forEach((t,i)=>{const r=roomRect(t);const a=.12+.07*Math.sin(now/260+i);ctx.fillStyle=`rgba(242,183,5,${a})`;rr(ctx,X(r.x0),Y(r.y1),K*(r.x1-r.x0),K*(r.y1-r.y0),8);ctx.fill()})}
+ // kretanje prikaza
+ sim.S.forEach(a=>{
+  const [tx,ty]=exam?seatAnimTarget(a,tt):[a.x,a.y];
+  const sp=exam?.1:.2;a.mv=Math.hypot(tx-a.dx,ty-a.dy);
+  a.dx+=(tx-a.dx)*sp;a.dy+=(ty-a.dy)*sp;
+  // boja se otkriva tek kad student "odgovori" na roku
+  if(exam&&tt<.34+((a.id*13)%10)*.02)a.drawState=a.preState;else a.drawState=stateOf(a);
+ });
+ // veze
+ if($("showLinks").checked&&!exam){
+  ctx.lineWidth=Math.max(1,K*.05);
+  sim.S.forEach(a=>a.nb.forEach(j=>{if(j>a.id){const b=sim.S[j];
+   const both=a.varao&&b.varao;ctx.strokeStyle=both?"rgba(224,49,49,.55)":"rgba(70,90,130,.16)";
+   ctx.beginPath();ctx.moveTo(X(a.dx),Y(a.dy)-K*.4);ctx.lineTo(X(b.dx),Y(b.dy)-K*.4);ctx.stroke()}}));
+ }
+ // nastavnici
+ sim.T.forEach((t,i)=>{
+  drawPerson(ctx,X(t.x),Y(t.y)+K*.15,1.7,"#f2b705",90+i,0,{cap:true});
+  // mjerač strogoće
+  const bx=X(t.x)-K*.9,by=Y(t.y)-K*2.5;
+  ctx.fillStyle="#0003";rr(ctx,bx,by,K*1.8,K*.32,3);ctx.fill();ctx.fillStyle="#d9480f";rr(ctx,bx,by,K*1.8*Math.min(1,t.s/.5),K*.32,3);ctx.fill();
+ });
+ // studenti, sortirani po y radi dubine
+ const order=sim.S.slice().sort((p,q)=>q.dy-p.dy);
+ order.forEach(a=>{
+  const px=X(a.dx),py=Y(a.dy)+K*.3,bob=a.mv>.08?Math.abs(Math.sin(now/90+a.id)):0;
+  drawPerson(ctx,px,py,1,STCOL[a.drawState],a.id,bob);
+ });
+ // simboli ishoda
+ if(exam&&tt>.3&&tt<.8){
+  order.forEach(a=>{
+   const show=.32+((a.id*7)%10)*.025;if(tt<show)return;
+   const px=X(a.dx),py=Y(a.dy)+K*.3,pulse=Math.sin(now/120+a.id);
+   if(a.res===3)bubble(ctx,px,py,"!",STCOL[3],1.25,pulse);
+   else if(a.res===2)bubble(ctx,px,py,"…",STCOL[2],.95,0);
+   else bubble(ctx,px,py,"✓",STCOL[0],.8,0);
+  });
+  // replika nastavnika kad ima uhvaćenih
+  sim.T.forEach(t=>{const c=sim.S.filter(a=>a.ti===t.i&&a.res===3).length;
+   if(c&&tt>.4){const px=X(t.x),py=Y(t.y)-K*2.9;ctx.fillStyle="#fff";ctx.strokeStyle=STCOL[3];ctx.lineWidth=2;
+    const txt=c===1?"Uhvaćen!":`Uhvaćeno: ${c}`;ctx.font=`700 ${K*.55}px system-ui,sans-serif`;const tw=ctx.measureText(txt).width+K*.7;
+    rr(ctx,px-tw/2,py-K*.5,tw,K*.9,K*.3);ctx.fill();ctx.stroke();ctx.fillStyle=STCOL[3];ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(txt,px,py-K*.05)}});
+ }
+}
 </script>
 </body>
 </html>
