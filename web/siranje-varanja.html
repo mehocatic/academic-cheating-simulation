@@ -296,6 +296,65 @@ const SCEN=[
 const W=16,TEACH=[[-13,10],[13,10],[-13,-10],[13,-10]],TN=["A","B","C","D"];
 const clamp=x=>Math.max(0,Math.min(1,x)),mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
 function makeRng(seed){let s=seed|0;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+class Sim{
+ constructor(p,opt){
+  this.p=Object.assign({},p);this.javna=!!opt.javna;
+  const rnd=this.rnd=makeRng(opt.seed);
+  const gauss=(m,s)=>{let u=0;while(!u)u=rnd();const v=rnd();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+  this.tick=0;this.hist=[];this.exams=[];this.caughtTotal=0;
+  const N=p["broj-studenti"],k=p["broj-prijatelja"];
+  this.T=TEACH.map((q,i)=>({i,x:q[0],y:q[1],s:clamp(gauss(p.strogoca,.05))}));
+  this.S=[];
+  for(let i=0;i<N;i++)this.S.push({id:i,x:rnd()*2*W-W,y:rnd()*2*W-W,sk:clamp(gauss(.2,.1)),ig:clamp(gauss(.5,.2)),zn:.1,oc:.1,bv:0,varao:false,vr:false,uh:false,res:0,ti:-1,nb:new Set()});
+  this.S.forEach((a,i)=>{
+   const d=this.S.map((b,j)=>[Math.hypot(a.x-b.x,a.y-b.y),j]).filter(e=>e[1]!==i).sort((p,q)=>p[0]-q[0]).slice(0,2*k).map(e=>e[1]);
+   for(let c=0;c<k&&d.length;c++){const j=d.splice(rnd()*d.length|0,1)[0];a.nb.add(j);this.S[j].nb.add(i)}});
+ }
+ shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=this.rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+ /* jedan tick; vraća sažetak ako je bio ispitni rok */
+ step(){
+  if(this.tick>=48)return null;
+  const p=this.p,S=this.S,rnd=this.rnd;let ex=null;
+  this.shuffle(S).forEach(a=>{
+   const ang=rnd()*2*Math.PI,nx=a.x+.5*Math.cos(ang),ny=a.y+.5*Math.sin(ang);
+   if(Math.abs(nx)<=W&&Math.abs(ny)<=W){a.x=nx;a.y=ny}
+   if(a.nb.size){const f=S[[...a.nb][rnd()*a.nb.size|0]];a.sk=clamp(a.sk+(f.sk-a.sk)*(1-a.ig)*p["uticaj-vrsnjaka"])}});
+  if((this.tick+1)%6===0){
+   const ai=p["dostupnost-AI"];S.forEach(a=>{a.uh=false;a.vr=false;a.res=1});
+   this.shuffle(S).forEach(a=>{
+    const n=this.T[rnd()*4|0];a.ti=n.i;
+    const pp=Math.min(1,a.sk*(1+2.7*ai)*(1-n.s));
+    if(rnd()<pp){
+     a.vr=true;a.varao=true;
+     if(rnd()<n.s*(1-.5*ai)){a.uh=true;a.res=3;a.oc+=p["tezina-ocjene"]*(0-a.oc)}
+     else{a.res=2;a.bv++;a.zn+=p["prirast-znanja"]*.2*(1-a.zn);a.oc+=p["tezina-ocjene"]*(a.zn+.7*(1-a.zn)-a.oc);a.sk=clamp(a.sk+p["nagrada-varanja"]*(1-a.ig))}
+    }else{a.zn+=p["prirast-znanja"]*(1-a.zn);a.oc+=p["tezina-ocjene"]*(a.zn-a.oc)}});
+   const caught=S.filter(a=>a.uh);
+   caught.forEach(a=>{
+    a.sk=clamp(a.sk-p.kazna*(1-a.ig));
+    a.nb.forEach(j=>{S[j].sk=clamp(S[j].sk-.5*p.kazna*(1-S[j].ig))});
+    if(this.javna)S.forEach(o=>{if(o!==a)o.sk=clamp(o.sk-.1*p.kazna*(1-o.ig))})});
+   this.caughtTotal+=caught.length;
+   ex={tick:this.tick+1,rok:(this.tick+1)/6,v:S.filter(a=>a.vr).length,u:caught.length,n:S.length};
+   this.exams.push(ex);
+  }
+  this.tick++;this.hist.push(this.metrics());return ex;
+ }
+ metrics(){
+  const S=this.S,N=S.length,v=S.filter(a=>a.vr).length;
+  const fr=a=>{let c=0;a.nb.forEach(j=>{if(S[j].varao)c++});return c/a.nb.size};
+  const vs=S.filter(a=>a.varao&&a.nb.size),ps=S.filter(a=>!a.varao&&a.nb.size);
+  return{sk:mean(S.map(a=>a.sk)),rok:v/N,bar:S.filter(a=>a.varao).length/N,
+   uh:v?S.filter(a=>a.uh).length/v:0,jaz:mean(S.map(a=>a.oc-a.zn)),zn:mean(S.map(a=>a.zn)),
+   gr:vs.length&&ps.length?mean(vs.map(fr))-mean(ps.map(fr)):0,uk:this.caughtTotal,v};
+ }
+}
+const stateOf=a=>a.uh?3:a.sk>=.3?2:a.sk>=.15?1:0;
+const STCOL=["#2fa84f","#f59f00","#e03131","#c2188a"];
+
+/* =====================================================================
+   3. UI: klizači, scenariji, pokazatelji
+   ===================================================================== */
 </script>
 </body>
 </html>
