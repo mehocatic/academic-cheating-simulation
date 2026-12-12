@@ -392,6 +392,10 @@ function updTiles(m){
    ===================================================================== */
 const cv=$("cv"),ctx=cv.getContext("2d");
 let K=1,SZ=0,DPR=1,sceneBG=null;
+const MARG=.9,SPAN=2*(W+.5+MARG);
+const X=x=>(x+W+.5+MARG)*K,Y=y=>(W+.5+MARG-y)*K;
+const ROOMCOL=["#e3edfb","#efe6fa","#dff3ee","#fdebd5"];
+const SKIN=["#f3cfae","#e9b98f","#d19a6e","#b97d52","#8d5a3b"],HAIR=["#2b1d14","#4a3220","#8a5a2b","#d9a441","#1d1a17","#6b3b1f","#a8a8a8"];
 </script>
 </body>
 </html>
