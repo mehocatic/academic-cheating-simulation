@@ -657,6 +657,42 @@ function doSetup(){
  drawAll();
 }
 function stopRun(){running=false;$("bGo").textContent="go"}
+function doStep(now){
+ if(!sim||sim.tick>=48||anim)return false;
+ sim.S.forEach(a=>{a.preState=stateOf(a)});
+ const ex=sim.step();
+ if(ex){
+  seatPlan(sim);
+  const d=(reduce?1200:4800)/speedF();
+  anim={t0:now,dur:d,ex,done:false};
+  $("banner").textContent=`ISPITNI ROK ${ex.rok} / 8`;$("banner").classList.add("on");
+  updTimeline(sim.tick);
+ }else{shownLen=sim.tick;updTimeline(sim.tick);refresh()}
+ return true;
+}
+function refresh(){
+ const m=sim.hist[shownLen-1];updTiles(m);drawCharts();
+}
+function logExam(ex){
+ const log=$("log");if(!logCount)log.innerHTML="";logCount++;
+ const caught=sim.S.filter(a=>a.res===3).length,v=ex.v;
+ const d=document.createElement("div");if(caught)d.className="c";
+ const m=sim.hist[ex.tick-1];
+ d.innerHTML=`<b>Rok ${ex.rok}</b> <em>(mjesec ${ex.tick})</em><br>varalo ${v} od ${ex.n} · uhvaćeno <b>${caught}</b> · prosj. sklonost ${m.sk.toFixed(3)}`;
+ log.prepend(d);
+}
+function loop(now){
+ if(anim){
+  const tt=(now-anim.t0)/anim.dur;
+  if(tt>=.55&&!anim.done){anim.done=true;shownLen=sim.tick;refresh();logExam(anim.ex)}
+  if(tt>=1){anim=null;$("banner").classList.remove("on");sim.S.forEach(a=>{a.preState=stateOf(a)});nextAt=now+500/speedF();if(sim.tick>=48)finish()}
+ }else if(running&&now>=nextAt){
+  if(sim.tick>=48){finish()}
+  else{doStep(now);nextAt=now+(anim?1e9:(reduce?60:520)/speedF())}
+ }
+ drawScene(now);
+ requestAnimationFrame(loop);
+}
 </script>
 </body>
 </html>
