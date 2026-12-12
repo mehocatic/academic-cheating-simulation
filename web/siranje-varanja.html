@@ -700,6 +700,12 @@ $("bGo").onclick=()=>{
  if(sim.tick>=48)doSetup();
  running=true;$("bGo").textContent="stop";nextAt=0;
 };
+$("bStep").onclick=()=>{stopRun();if(sim.tick>=48)return;doStep(performance.now())};
+$("showLinks").onchange=()=>{};
+$("javna").onchange=()=>{if(sim)sim.javna=$("javna").checked};
+// izmjena parametara u toku simulacije utiče na sljedeće korake (isto kao NetLogo klizači)
+Object.keys(P).forEach(n=>{ $("r_"+n).addEventListener("input",()=>{ if(sim&&n!=="broj-studenti"&&n!=="broj-prijatelja"&&n!=="strogoca")sim.p[n]=P[n] }) });
+
 </script>
 </body>
 </html>
