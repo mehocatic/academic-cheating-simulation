@@ -693,6 +693,13 @@ function loop(now){
  drawScene(now);
  requestAnimationFrame(loop);
 }
+function finish(){stopRun();updTiles(sim.hist[sim.hist.length-1]);drawCharts()}
+$("bSetup").onclick=doSetup;
+$("bGo").onclick=()=>{
+ if(running){stopRun();return}
+ if(sim.tick>=48)doSetup();
+ running=true;$("bGo").textContent="stop";nextAt=0;
+};
 </script>
 </body>
 </html>
