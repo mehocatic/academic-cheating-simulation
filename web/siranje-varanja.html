@@ -117,6 +117,70 @@ footer{color:var(--mut);font-size:12.5px;padding:10px 16px 34px;max-width:1280px
 <div class="wrap">
 
 <!-- ====================== SIMULACIJA ====================== -->
+<section id="simulacija" style="margin-top:0">
+ <div class="grid-main">
+  <div class="card stage-card">
+   <div class="stage-top">
+    <div class="title">Škola iz ptičje perspektive</div>
+   </div>
+   <div class="canvas-box">
+    <canvas id="cv"></canvas>
+    <div id="clock">mjesec <b id="clkM">0</b> / 48 · <span id="clkY">1. godina</span></div>
+    <div id="banner">ISPITNI ROK</div>
+    <div class="dock">
+     <button id="bSetup" class="ghost">setup</button>
+     <button id="bGo" class="gold">go</button>
+     <button id="bStep" class="ghost">1 mjesec</button>
+     <label style="font-size:13px;display:flex;align-items:center;gap:6px">brzina <input id="speed" type="range" min="1" max="6" step="1" value="3" style="width:90px"></label>
+    </div>
+   </div>
+   <div class="timeline">
+    <div class="tl-years"><span>1. godina</span><span>2. godina</span><span>3. godina</span><span>4. godina</span></div>
+    <div class="tl-cells" id="tl"></div>
+    <div class="tl-note">Narandžasta polja su ispitni rokovi (6., 12., … 48. mjesec). Na roku se studenti okupe u učionicama kod svog nastavnika.</div>
+   </div>
+   <div class="legend">
+    <span><i class="dot" style="background:var(--ok)"></i>pošten (sklonost &lt; 0,15)</span>
+    <span><i class="dot" style="background:var(--mid)"></i>srednje (0,15–0,3)</span>
+    <span><i class="dot" style="background:var(--bad)"></i>sklon varanju (≥ 0,3)</span>
+    <span><i class="dot" style="background:var(--caught)"></i>uhvaćen na zadnjem roku</span>
+    <span><i class="dot" style="background:var(--gold)"></i>nastavnik</span>
+   </div>
+   <div class="chk">
+    <label><input type="checkbox" id="showLinks" checked> prikaži prijateljstva</label>
+    <label><input type="checkbox" id="javna"> javna-kazna?</label>
+    <label><input type="checkbox" id="fiks"> fiksno-sjeme? (146)</label>
+   </div>
+   <div class="hint">Linije među studentima su prijateljstva; crvena linija znači da su oba prijatelja već varala. Simbol na roku: <b style="color:var(--ok)">✓</b> nije varao, <b style="color:var(--bad)">…</b> varao neotkriven, <b style="color:var(--caught)">!</b> uhvaćen.</div>
+  </div>
+
+  <div class="side">
+   <div class="card">
+    <h3>Pokazatelji</h3>
+    <div class="tiles" id="tiles"></div>
+   </div>
+   <div class="card">
+    <h3>Parametri</h3>
+    <div class="grp">Scenariji</div>
+    <div class="chips" id="chips"></div>
+    <div class="grp">Okruženje <span style="text-transform:none;letter-spacing:0">(traži setup)</span></div>
+    <div id="slA"></div>
+    <div class="grp">Nadzor, kazna, AI</div>
+    <div id="slB"></div>
+    <details><summary>Kalibracija (pretpostavke tima)</summary>
+     <div class="hint">Za ove tri vrijednosti nema izvora; podešavaju se tako da u osnovnom scenariju 70–80% studenata bar jednom vara.</div>
+     <div id="slC"></div>
+    </details>
+   </div>
+   <div class="card">
+    <h3>Dnevnik rokova</h3>
+    <div id="log"><div><em>Pokreni simulaciju (go). Ovdje se pojavljuje sažetak svakog ispitnog roka.</em></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ====================== GRAFIKONI ====================== -->
 </div>
 </body>
 </html>
