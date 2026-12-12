@@ -387,6 +387,11 @@ function updTiles(m){
  TILES.forEach(t=>{const v=m?m[t[1]]:0;$("tl_"+t[1]).textContent=t[3]===0?v:v.toFixed(3)});
 }
 
+/* =====================================================================
+   4. SCENA (canvas)
+   ===================================================================== */
+const cv=$("cv"),ctx=cv.getContext("2d");
+let K=1,SZ=0,DPR=1,sceneBG=null;
 </script>
 </body>
 </html>
