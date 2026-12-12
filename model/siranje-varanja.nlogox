@@ -13,6 +13,10 @@ breed [studenti student]
 breed [nastavnici nastavnik]
 undirected-link-breed [prijateljstva prijateljstvo]
 
+globals [
+  ukupno-uhvacenih   ; koliko je ukupno uhvaćenih slučajeva od početka simulacije (samo za prikaz)
+]
+
 studenti-own [
   sklonost-varanju   ; 0..1  vjerovatnoća pokušaja varanja (prije uticaja nadzora i AI-ja)
   integritet         ; 0..1  ne mijenja se tokom simulacije
