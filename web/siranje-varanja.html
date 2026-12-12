@@ -592,6 +592,54 @@ function drawCharts(){
  $("l2").innerHTML=[["#1c7ed6","prosj. znanje"],["#9c36b5","prosj. jaz (ocjena − znanje)"]].map(s=>`<span><i style="background:${s[0]}"></i>${s[1]}</span>`).join("");
  histChart();examChart();
 }
+let sim0={sk:.2};
+function histChart(){
+ const c=$("c3"),[g,w,h]=prep(c),L=38,R=10,Tp=8,B=32,NB=20;
+ const bins=new Array(NB).fill(0);sim.S.forEach(a=>bins[Math.min(NB-1,Math.floor(a.sk*NB))]++);
+ const mx=Math.max(5,...bins),top=Math.ceil(mx/5)*5;
+ axes(g,w,h,L,R,Tp,B,top,"",v=>Math.round(v));
+ const bw=(w-L-R)/NB;
+ bins.forEach((n,i)=>{const mid=(i+.5)/NB,col=mid>=.3?STCOL[2]:mid>=.15?STCOL[1]:STCOL[0];const bh=(h-Tp-B)*n/top;g.fillStyle=col;rr(g,L+i*bw+1.5,h-B-bh,bw-3,bh,2);g.fill()});
+ g.fillStyle="#6b7587";g.textAlign="center";g.textBaseline="top";g.font="11px system-ui";
+ [0,.25,.5,.75,1].forEach(v=>g.fillText(v,L+(w-L-R)*v,h-B+5));g.fillText("sklonost-varanju",w/2,h-13);
+ g.strokeStyle="#16284a66";g.setLineDash([4,3]);[.15,.3].forEach(v=>{const x=L+(w-L-R)*v;g.beginPath();g.moveTo(x,Tp);g.lineTo(x,h-B);g.stroke()});g.setLineDash([]);
+ charts.c3={type:"hist",bins,L,R,w,h,NB};
+}
+function examChart(){
+ const c=$("c4"),[g,w,h]=prep(c),L=38,R=10,Tp=8,B=32;
+ const ex=sim.exams.filter(e=>e.tick<=shownLen),n=sim.S.length;
+ const top=Math.max(5,Math.ceil(Math.max(5,...ex.map(e=>e.v))/5)*5);
+ axes(g,w,h,L,R,Tp,B,top,"",v=>Math.round(v));
+ const slot=(w-L-R)/8;
+ for(let i=0;i<8;i++){
+  g.fillStyle="#6b7587";g.textAlign="center";g.textBaseline="top";g.font="11px system-ui";g.fillText("rok "+(i+1),L+slot*(i+.5),h-B+5);
+  const e=ex[i];if(!e)continue;
+  const bh1=(h-Tp-B)*e.v/top,bh2=(h-Tp-B)*e.u/top,bw=slot*.34;
+  g.fillStyle="#f59f00";rr(g,L+slot*i+slot*.12,h-B-bh1,bw,bh1,3);g.fill();
+  g.fillStyle="#c2188a";rr(g,L+slot*i+slot*.12+bw+3,h-B-bh2,bw,bh2,3);g.fill();
+  g.fillStyle="#1d2433";g.font="10.5px system-ui";g.fillText(e.v,L+slot*i+slot*.12+bw/2,h-B-bh1-13);g.fillText(e.u,L+slot*i+slot*.12+bw*1.5+3,h-B-bh2-13);
+ }
+ charts.c4={type:"exam",ex,L,R,w,h,slot};
+}
+const tip=$("tip");
+document.addEventListener("mousemove",e=>{
+ const c=e.target;if(!c||!c.id||!charts[c.id]){tip.style.display="none";return}
+ const ch=charts[c.id],rc=c.getBoundingClientRect(),x=e.clientX-rc.left;
+ if(ch.type==="line"){
+  const m=Math.round((x-ch.L)/(ch.w-ch.L-ch.R)*48);if(m<1||m>48){tip.style.display="none";return}
+  const rows=ch.series.filter(s=>s.data[m-1]!==undefined).map(s=>`<span style="color:${s.col}">●</span> ${s.name}: ${ch.fmt(s.data[m-1])}`);
+  if(!rows.length){tip.style.display="none";return}
+  tip.innerHTML=`<b>mjesec ${m}</b><br>`+rows.join("<br>");
+ }else if(ch.type==="hist"){
+  const i=Math.floor((x-ch.L)/(ch.w-ch.L-ch.R)*ch.NB);if(i<0||i>=ch.NB){tip.style.display="none";return}
+  tip.innerHTML=`sklonost ${(i/ch.NB).toFixed(2)}–${((i+1)/ch.NB).toFixed(2)}<br><b>${ch.bins[i]}</b> studenata`;
+ }else if(ch.type==="exam"){
+  const i=Math.floor((x-ch.L)/ch.slot);const e=ch.ex[i];if(!e){tip.style.display="none";return}
+  tip.innerHTML=`<b>rok ${e.rok}</b> (mjesec ${e.tick})<br>varalo: ${e.v} od ${e.n}<br>uhvaćeno: ${e.u}`;
+ }
+ tip.style.display="block";tip.style.left=(e.clientX+14)+"px";tip.style.top=(e.clientY+14)+"px";
+});
+
 </script>
 </body>
 </html>
