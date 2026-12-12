@@ -184,13 +184,21 @@ to ispitni-rok
 end
 
 to boje
-  ; zelena = pošten, narandžasta = srednje, crvena = sklon varanju; magenta = uhvaćen na posljednjem roku
+  ; zelena = pošten, narandžasta = srednje, crvena = sklon varanju; magenta + "!" = uhvaćen na posljednjem roku
   ask studenti [
-    ifelse uhvacen? [ set color magenta ]
+    ifelse uhvacen?
+    [ set color magenta set label "!" set label-color black ]
     [
+      set label ""
       ifelse sklonost-varanju >= 0.3 [ set color red ]
       [ ifelse sklonost-varanju >= 0.15 [ set color orange ] [ set color green ] ]
     ]
+  ]
+  ; veza je crvena kad su oba prijatelja već varala, inače siva
+  ask prijateljstva [
+    ifelse ([varao?] of end1) and ([varao?] of end2)
+    [ set color red set thickness 0.12 ]
+    [ set color gray set thickness 0.05 ]
   ]
 end
 
