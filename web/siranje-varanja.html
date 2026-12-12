@@ -448,6 +448,43 @@ function buildScene(sim){
   g.fillText(`strogoća ${t.s.toFixed(2)}`,x+K*.5,r.sy>0?y+K*2.6:y+h-K*1.4);
  });
 }
+function seatPlan(sim){
+ // za svaku učionicu izračunaj sjedišta za studente koji tu polažu
+ const per=[[],[],[],[]];sim.S.forEach(a=>{if(a.ti>=0)per[a.ti].push(a)});
+ per.forEach((list,i)=>{
+  const t=sim.T[i],r=roomRect(t);
+  let sp=1.5,pts=[];
+  for(;sp>=.7;sp-=.05){
+   pts=[];
+   for(let x=r.x0+1;x<=r.x1-1;x+=sp)for(let y=r.y0+1;y<=r.y1-1;y+=sp){
+    if(Math.hypot(x-t.x,y-t.y)<1.9)continue;
+    if(r.sy>0?y>r.y1-2.4:y<r.y0+2.4&&false)continue;
+    pts.push([x,y]);
+   }
+   if(pts.length>=list.length)break;
+  }
+  pts.sort((p,q)=>Math.hypot(p[0]-t.x,p[1]-t.y)-Math.hypot(q[0]-t.x,q[1]-t.y));
+  list.forEach((a,j)=>{const q=pts[j%pts.length];a.seat=[q[0]+((a.id*37%10)-5)*.015,q[1]+((a.id*53%10)-5)*.015]});
+ });
+}
+function drawPerson(g,px,py,sc,body,id,bob,opts={}){
+ const u=K*sc;
+ g.fillStyle="#0003";g.beginPath();g.ellipse(px,py+u*.08,u*.34,u*.12,0,0,7);g.fill();
+ py-=bob*u*.1;
+ g.lineWidth=Math.max(1,u*.07);g.strokeStyle="#fff";
+ g.fillStyle=body;rr(g,px-u*.3,py-u*.62,u*.6,u*.66,u*.24);g.fill();g.stroke();
+ g.fillStyle=SKIN[id%SKIN.length];g.beginPath();g.arc(px,py-u*.86,u*.26,0,7);g.fill();g.stroke();
+ g.fillStyle=HAIR[(id*3)%HAIR.length];g.beginPath();g.arc(px,py-u*.88,u*.27,Math.PI,0);g.fill();
+ if(opts.cap){g.fillStyle="#16284a";g.fillRect(px-u*.34,py-u*1.2,u*.68,u*.09);g.beginPath();g.moveTo(px-u*.22,py-u*1.2);g.lineTo(px+u*.22,py-u*1.2);g.lineTo(px+u*.16,py-u*1.04);g.lineTo(px-u*.16,py-u*1.04);g.fill();g.fillStyle="#f2b705";g.fillRect(px+u*.3,py-u*1.18,u*.05,u*.22)}
+}
+function bubble(g,px,py,glyph,col,sc,pulse){
+ const r=K*.3*sc*(1+pulse*.15);
+ g.fillStyle="#fff";g.strokeStyle=col;g.lineWidth=2.2;g.beginPath();g.arc(px+K*.3,py-K*1.55,r,0,7);g.fill();g.stroke();
+ g.fillStyle=col;g.font=`700 ${r*1.35}px system-ui,sans-serif`;g.textAlign="center";g.textBaseline="middle";g.fillText(glyph,px+K*.3,py-K*1.55+r*.06);
+}
+
+/* ---------- stanje animacije ---------- */
+let sim=null,running=false,nextAt=0,anim=null,shownLen=0,ghost=null,logCount=0;
 </script>
 </body>
 </html>
