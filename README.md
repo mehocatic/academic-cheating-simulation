@@ -9,7 +9,7 @@ Autori: Meho Ćatić i Aiša Redžić.
 ## Sadržaj repozitorija
 
 - `model/siranje-varanja.nlogox` – NetLogo 7.0.4 model (kod, interfejs, Info tab, BehaviorSpace eksperiment).
-- `web/siranje-varanja.html` – samostalna HTML stranica sa simulacijom.
+- `web/siranje-varanja.html` – samostalna HTML stranica sa simulacijom: animirana scena škole, grafikoni i poređenje scenarija S1–S5.
 - `docs/pregled-za-profesora.docx` – kratak pregled modela za profesora.
 - `docs/opis-modela.docx` – detaljan opis modela.
 
