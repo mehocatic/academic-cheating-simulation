@@ -377,6 +377,16 @@ SCEN.forEach(s=>{
 });
 const TILES=[["prosj. sklonost","sk","t1"],["varali na roku","rok","t2"],["bar jednom varali","bar","t2"],["uhvaćeni (udio)","uh","t4"],
  ["uhvaćeno ukupno","uk","t4",0],["prosj. znanje","zn","t5"],["prosj. jaz","jaz","t5"],["grupisanje","gr","t3"]];
+$("tiles").innerHTML=TILES.map(t=>`<div class="tile ${t[2]}"><small>${t[0]}</small><b id="tl_${t[1]}">–</b></div>`).join("");
+$("tl").innerHTML=Array.from({length:48},(_,i)=>`<i class="${(i+1)%6===0?"ex":""}"></i>`).join("");
+function updTimeline(t){
+ [...$("tl").children].forEach((c,i)=>{c.classList.toggle("done",i<t);c.classList.toggle("now",i===t-1)});
+ $("clkM").textContent=t;$("clkY").textContent=(Math.min(3,Math.floor(Math.max(0,t-1)/12))+1)+". godina";
+}
+function updTiles(m){
+ TILES.forEach(t=>{const v=m?m[t[1]]:0;$("tl_"+t[1]).textContent=t[3]===0?v:v.toFixed(3)});
+}
+
 </script>
 </body>
 </html>
