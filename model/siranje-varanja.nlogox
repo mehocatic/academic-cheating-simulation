@@ -74,7 +74,7 @@ to postavi-studente
   create-studenti broj-studenti [
     setxy random-xcor random-ycor
     set shape "person"
-    set size 1
+    set size 1.2
     ; [IZVOR] početne vrijednosti iz opisa modela; [PRETP.] ograničavanje na 0..1
     set sklonost-varanju ogranici random-normal 0.2 0.1
     set integritet ogranici random-normal 0.5 0.2
