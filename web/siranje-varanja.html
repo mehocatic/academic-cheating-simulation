@@ -355,6 +355,18 @@ const STCOL=["#2fa84f","#f59f00","#e03131","#c2188a"];
 /* =====================================================================
    3. UI: klizači, scenariji, pokazatelji
    ===================================================================== */
+const $=id=>document.getElementById(id);
+function mkSliders(host,defs){
+ defs.forEach(([n,a,b,v,s,tip])=>{
+  P[n]=v;
+  const pr=host.id==="slC";
+  const d=document.createElement("div");d.className="sl";
+  d.innerHTML=`<div class="row"><span class="nm${pr?" pr":""}" title="${tip}">${n}</span><span class="val" id="v_${n}">${v}</span></div><input type="range" min="${a}" max="${b}" step="${s}" value="${v}" id="r_${n}">`;
+  host.appendChild(d);
+  d.querySelector("input").oninput=e=>{P[n]=+e.target.value;$("v_"+n).textContent=P[n];markChip(null)};
+ });
+}
+mkSliders($("slA"),SL_A);mkSliders($("slB"),SL_B);mkSliders($("slC"),SL_C);
 </script>
 </body>
 </html>
